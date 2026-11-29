@@ -1,0 +1,5 @@
+# 2026-11-29: the label is emitted, the docs match the code
+
+Status: every spark in a run report now carries `evidenceLabel`, the exact `divergent-thinker spark <id>, run <run>` text Control Center counts for this engine's North Star, and the compact report carries it through, so no consumer has to build it by hand. The repository is divergence-engine (formerly divergent-thinker) and 30 tests pass. GUIDE says Control Center counts both label names and adds a section on Krish's own uses (the mirror, the sparring partner, provoke before Higgsfield spend, lanes of his own, the humour-engine handoff). WHEN-TO-USE marks strategist live (first `challenge` calls answered 2026-11-24) and internal-auditor live (a `score` call done 2026-11-29), and names taste-engine in place of inspirationhouse. `docs/approvals.md` is now history and backfill: Control Center's reader is the source, and the week of 2026-11-23 read 0 approved as of 2026-11-25.
+Next: Control Center bumps its divergence-engine pin so `evidenceLabel` reaches every caller on its route, and the consumers copy it instead of building the label.
+North Star check (2026-11-29): holds.

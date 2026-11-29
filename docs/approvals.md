@@ -1,6 +1,8 @@
 # Approvals ledger
 
-The North Star's source until Control Center tags engine-sourced proposals (`docs/NORTH_STAR.md`). One row per idea this engine produced that was put in front of Krish. No names of real people, no customer data: this repository is public.
+**History and backfill only.** Control Center's reader is now the North Star's source: it counts the growth engines' proposals (`growth_engine_proposals`) that Krish approved each ISO week whose evidence carries the spark label, and writes the state line in `NOW.md`. This file keeps the weeks before that reader ran, and a summary of its readings for the record; where the two differ, Control Center's reading wins.
+
+It was the North Star's source until Control Center tagged engine-sourced proposals (`docs/NORTH_STAR.md`). One row per idea this engine produced that was put in front of Krish. No names of real people, no customer data: this repository is public.
 
 | Week of (Monday) | Date put to Krish | Consumer (namespace) | Spark | Verdict | Date of verdict |
 |---|---|---|---|---|---|
@@ -8,3 +10,5 @@ The North Star's source until Control Center tags engine-sourced proposals (`doc
 | 2026-11-16 | 2026-11-18 | growth-mindmake | The dated miss report (spark 1): ask leaders to correct a judgement written down before their news | Approved | 2026-11-18 |
 
 **Week of 2026-11-16: 2 approved.** The first reading, and week one of the ladder.
+
+**Week of 2026-11-23: 0 approved,** per Control Center's reader as of 2026-11-25 (a mid-week reading; the state line in `NOW.md` carries the latest).
