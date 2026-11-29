@@ -113,7 +113,7 @@ The engine is only as good as the problem you hand it.
 
 1. **Check every spark against your own walls before Krish sees it.** The engine scores originality and usefulness, not policy. Its first live runs proposed one play that used strangers' photos without consent and one that would have sold AI-made work into communities that ban it. Both read well.
 2. **Reduce to one.** Propose the best spark that passes; keep the others in your notes.
-3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star. Each spark carries this label ready made as `evidenceLabel`; copy it unchanged.
+3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star. Each spark from this package carries this label ready made as `evidenceLabel`; on Control Center's route it arrives only once Control Center bumps its divergence-engine pin past this change, so copy `evidenceLabel` when it is present and otherwise build the label yourself.
 4. **Keep the conventional twin in view while you build.** If the work drifts toward it, you are rebuilding the default.
 5. **Record what ships.**
 
