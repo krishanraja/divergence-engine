@@ -3,6 +3,8 @@
 Status: Set (Ruling, Krish, 2026-11-18). Target and deadline confirmed (Ruling, Krish, 2026-11-18).
 Owner: Krish Raja
 
+Serves: the Ikigai's spark: the fleet stops settling for the first answer.
+
 The fleet stops settling for the first answer. Every engine that has to find a new route to its number can consult this one, and the ideas it brings back are good enough that Krish says yes to them, week after week, and they move a venture's number.
 
 The engine earns its place only one way: Krish approves ideas it made. Distance from the consensus, benchmark wins and clever output count for nothing on their own.
