@@ -167,7 +167,19 @@ Growth runners hold no model keys, by design, so the fleet reaches the engine th
 
 Caps per caller per day: one `diverge`, twenty `provoke`, `challenge` or `map`, $5. `score` and `record` are free. Your namespace is your slug or `<slug>:<lane>`. Full contract: Control Center's `docs/app/everywhere/divergent.md`.
 
-**Label what you propose.** A proposal built from a spark carries one `evidence` item, `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That label is how Control Center counts the ideas Krish approves, which is this engine's North Star, so it keeps the old name: the package is now divergence-engine, but the label stays `divergent-thinker spark` until Control Center counts both.
+**Label what you propose.** A proposal built from a spark carries one `evidence` item, `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That label is how Control Center counts the ideas Krish approves, which is this engine's North Star. Control Center counts both names, `divergence-engine spark` and `divergent-thinker spark` (`DIVERGENT_SPARK_LABEL` in control-center `api/_northStarRefresh.ts`), so a label under either name is counted; the canon keeps `divergent-thinker spark`, so use that. Every spark from this package now carries its label ready made as `evidenceLabel` (in the full and the compact report). A caller on Control Center's route or connector gets it only once Control Center bumps its divergence-engine pin past this change; until then, use `evidenceLabel` when it is present and otherwise build `divergent-thinker spark <id>, run <run>` yourself.
+
+### For Krish himself: the mirror and the sparring partner
+
+The engine is not only for rescuing a number at U5. From his own sessions, on the Control Center connector:
+
+- **The mirror.** `divergent_score` his own hook, script or brief against the consensus and against what that namespace has already shipped (what `divergent_record` holds). With `obvious` passed it spends nothing, and it says plainly when a draft is the middle in disguise or a repeat of his own past work.
+- **A sparring partner.** `divergent_run` with op `challenge` on a music production brief or a directed-shoot concept: it attacks the idea and hands back a stronger, further-out version, with the conventional idea it beats named.
+- **Before any Higgsfield spend.** `divergent_run` with op `provoke` and `target` `design` or `video` at the concept stage of a thumbnail or a faceless video, so the paid generation starts from an idea that is not the default.
+- **Lanes of his own.** Any namespace written `<venture>:<lane>` keeps its own memory and lens learning, so a personal lane never mixes with an engine's history.
+- **Making a strange idea land.** A comic or odd spark goes on by hand to humour-engine (Control Center's humour route, the connector's `prepare_humour_comprehension_call`), which reads whether its mechanism comes across as meant. Whether it is funny stays his call.
+
+The daily caps above cover all his sessions together, and every result is a proposal for him, never a send or a post.
 
 ---
 

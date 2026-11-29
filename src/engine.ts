@@ -269,7 +269,7 @@ export class DivergentEngine {
     }
     for (const n of portfolio) n.status = "selected";
 
-    const sparks = portfolio.map((n, i) => this.toSpark(run, n, i + 1, opts.target, opts.problem));
+    const sparks = portfolio.map((n, i) => this.toSpark(run, n, i + 1, opts.target, opts.problem, String(seed)));
 
     if (opts.remember) {
       await archive.remember(
@@ -495,7 +495,7 @@ export class DivergentEngine {
     };
   }
 
-  // ---------------------------------------------------------------- internals
+  // Internals.
 
   private async probe(llm: LLMProvider, problem: string, context?: string): Promise<ConsensusMap> {
     const res = await llm.structured({ role: "probe", schema: ConsensusSchema, ...probePrompt(problem, context, CONSENSUS_SIZE) });
@@ -732,7 +732,7 @@ export class DivergentEngine {
     return hybrid;
   }
 
-  private toSpark(run: Run, n: ThoughtNode, rank: number, target: Target, problem: string): Spark {
+  private toSpark(run: Run, n: ThoughtNode, rank: number, target: Target, problem: string, runId: string): Spark {
     const lineage: string[] = [];
     const walk = (id: string) => {
       const node = run.nodes.get(id);
@@ -759,6 +759,7 @@ export class DivergentEngine {
       metrics: roundMetrics(n.metrics!),
       judge: n.judge,
       prompt: downstreamPrompt(target, problem, n.idea, d?.conventionalTwin, n.kind === "mutation" ? undefined : d?.fatalFlaw),
+      evidenceLabel: sparkEvidenceLabel(n.id, runId),
     };
   }
 
@@ -788,7 +789,7 @@ export class DivergentEngine {
     const portfolio = this.select(run, count);
     for (const n of portfolio) n.status = "selected";
     const target = options.target ?? "generic";
-    const sparks = portfolio.map((n, i) => this.toSpark(run, n, i + 1, target, options.problem));
+    const sparks = portfolio.map((n, i) => this.toSpark(run, n, i + 1, target, options.problem, String(seed)));
     if (options.remember ?? true) {
       await archive.remember(
         portfolio.map((n) => ({ text: ideaText(n.idea), title: n.idea.title, runId: String(seed), embedder: embedder.id, vector: run.vectors.get(n.id)! })),
@@ -826,6 +827,15 @@ export class DivergentEngine {
       durationMs: Date.now() - started,
     };
   }
+}
+
+/**
+ * The evidence label a proposal built from a spark carries. Control Center counts this engine's North Star by it
+ * (its DIVERGENT_SPARK_LABEL accepts `divergence-engine spark` and `divergent-thinker spark`); the canon keeps the
+ * former name, so the engine emits that one.
+ */
+export function sparkEvidenceLabel(sparkId: string, runId: string): string {
+  return `divergent-thinker spark ${sparkId}, run ${runId}`;
 }
 
 function emit(run: Run, stage: string, detail?: string) {

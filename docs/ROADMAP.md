@@ -32,7 +32,7 @@ As of 2026-11-18. Phase 0 is complete: the engine works live, beat a prompt-matc
 | 2.4 | Connector tools for his sessions: `divergent_score`, `divergent_record`, `divergent_run` (the gateway runs one request per operation, so a 25-call run belongs on the connector) | none to build |
 | 2.5 | Migration: `divergent_memory`, `divergent_lens_stats` | **Krish: apply the migration** |
 | 2.6 | A calibration op that runs the shipped calibration set on Control Center's embedder; generation stays off until it passes | runs after deploy |
-| 2.7 | Tool catalog entry (`TOOL_VALUE_CATALOG`, `TOOL_PLACEMENTS`), tests, `docs/app/growth/divergent.md` | none |
+| 2.7 | Tool catalog entry (`TOOL_VALUE_CATALOG`, `TOOL_PLACEMENTS`), tests, the route's doc (control-center `docs/app/everywhere/divergent.md`) | none |
 | 2.8 | Merge, which deploys | **Krish: model, caps, then merge** |
 
 ## Phase 3: consumers wired (one pull request per repository) ✅ merged, all four on main with an at-will command each
@@ -80,7 +80,9 @@ Made (Krish, 2026-11-18):
 2. **Caps per caller per day:** 1 `diverge`, 20 `provoke` or `challenge`, unlimited `score` and `record`, a $5 daily ceiling.
 3. **content-engine's calls count inside its $15 weekly chain cap.**
 
-Still his, each named immediately before it happens:
+His, each named immediately before it happened, and each now done:
 
-4. **The migration and the merge** (2.5, 2.8).
-5. **The skill hooks' admission** (4.1).
+4. **The migration and the merge** (2.5, 2.8): applied and merged 18 Nov (control-center#963).
+5. **The skill hooks' admission** (4.1): admitted 18 Nov (ai-harness#284).
+
+Later decisions and lessons are kept in [DECISIONS.md](DECISIONS.md).

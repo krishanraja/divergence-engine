@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DivergentEngine } from "../src/engine.js";
+import { compactReport } from "../src/views.js";
 import { CachedEmbedder, LexicalEmbedder } from "../src/embed/embedder.js";
 import { OBVIOUS, scriptedProvider, tempHome } from "./fixtures.js";
 
@@ -195,4 +196,19 @@ test("a supplied memory store replaces the files, and memory persists across eng
   const b = new DivergentEngine({ provider: scriptedProvider(), embedder: embedder(), store });
   const res = await b.score({ problem: "meetings", obvious: OBVIOUS, namespace: "growth-mindmake", ideas: ["Ask leaders to correct a dated prediction about their company"] });
   assert.equal(res.results[0]!.repeatsArchive, true);
+});
+
+test("every spark carries the evidence label Control Center counts, through the compact report too", async () => {
+  const label = /^(divergence-engine|divergent-thinker) spark \S+, run \S+$/;
+  const engine = new DivergentEngine({ provider: scriptedProvider(), embedder: embedder(), archiveRoot: await tempHome() });
+  const full = await engine.run({ problem: "bakery", count: 3, seed: 11 });
+  const lite = await engine.provoke({ problem: "bakery", count: 3, seed: 12 });
+  for (const r of [full, lite]) {
+    assert.ok(r.sparks.length > 0);
+    for (const s of r.sparks) {
+      assert.match(s.evidenceLabel, label);
+      assert.equal(s.evidenceLabel, `divergent-thinker spark ${s.id}, run ${r.runId}`);
+    }
+    for (const s of compactReport(r).sparks) assert.match(s.evidenceLabel, label);
+  }
 });

@@ -3,7 +3,7 @@
  * in this import graph, so a serverless host (Control Center) bundles only what it runs.
  * The host supplies an LLMProvider, an Embedder and, optionally, a MemoryStore.
  */
-export { DivergentEngine } from "./engine.js";
+export { DivergentEngine, sparkEvidenceLabel } from "./engine.js";
 export { MeteredProvider, BudgetExceededError, RefusalError } from "./llm/provider.js";
 export { ScriptedProvider } from "./llm/scripted.js";
 export { toStrictJsonSchema } from "./llm/jsonSchema.js";

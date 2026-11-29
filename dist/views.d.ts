@@ -22,6 +22,7 @@ export declare function compactReport(r: RunReport): {
             specificity: number;
         } | undefined;
         prompt: string;
+        evidenceLabel: string;
     }[];
     stats: {
         generated: number;

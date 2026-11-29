@@ -87,13 +87,13 @@ Shipped something? -> record it (free).
 | content-engine | the daily wildcard; the repeat guard beside `repeat_review`; a piece's angle before the lock; directed shoots | `provoke`, `score`, `record`, `map`, `challenge` | `content-engine:ideas` and lanes | live, #849 |
 | growth-legibility, growth-fulltime | the same as the other growth engines | as above | their slugs | held: wire on release, copying growth-heartside |
 | Krish's own sessions | strategy-brief alternatives, the sharper alternative to a call, design's divergence arm, a reset after rejected mocks | `map`, `challenge`, `score`, one `diverge` arm | the venture's slug | connector tools, live |
-| strategist | `map` to see the consensus on a portfolio call before it is made; `challenge` on the lead recovery play before it reaches Krish | `map`, `challenge` | `strategist` | new: a specialist engine, through the Control Center engine route |
-| internal-auditor | tell whether a repository's additions are novel or rehashed instructions, against what it already holds | `score` only (free) | `internal-auditor` | new: a specialist engine, through the Control Center engine route |
+| strategist | `map` to see the consensus on a portfolio call before it is made; `challenge` on the lead recovery play before it reaches Krish | `map`, `challenge` | `strategist` | live: a specialist engine, through the Control Center engine route; first `challenge` calls answered on 2026-11-24 (strategist `state/plays.json`) |
+| internal-auditor | tell whether a repository's additions are novel or rehashed instructions, against what it already holds | `score` only (free) | `internal-auditor` | live: a specialist engine, through the Control Center engine route; a `score` call done on 2026-11-29 (internal-auditor `state/routing.jsonl`) |
 | AEO-Engine | flag recommendation angles that only repeat the first-cited pages, as a flag, never a filter | `score` | `aeo-engine` | optional; never on the questions it measures |
 | hunter | catch boilerplate cover-letter hooks | `score` | `hunter` | optional; its generation is anchored to evidence on purpose |
 | higgsfield work | concept stage of a thumbnail or faceless video, before any generation spend | `provoke` with `target: design` or `video` | the venture's slug | from a session, through the connector |
 | humour-engine | downstream partner: divergence-engine makes comic variants, humour-engine checks they land | none inside it | none | never its judge |
-| inspirationhouse | supplies the rejection floor and cues that become other namespaces' `cliches` and `bannedWords` | none | none | supplier |
+| taste-engine (formerly inspirationhouse) | supplies the rejection floor and cues that become other namespaces' `cliches` and `bannedWords` | none | none | supplier |
 | content-watcher, krish-clone | none: model-free or no creative step | none | none | no |
 
 ---
@@ -113,7 +113,7 @@ The engine is only as good as the problem you hand it.
 
 1. **Check every spark against your own walls before Krish sees it.** The engine scores originality and usefulness, not policy. Its first live runs proposed one play that used strangers' photos without consent and one that would have sold AI-made work into communities that ban it. Both read well.
 2. **Reduce to one.** Propose the best spark that passes; keep the others in your notes.
-3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star.
+3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star. Each spark from this package carries this label ready made as `evidenceLabel`; on Control Center's route it arrives only once Control Center bumps its divergence-engine pin past this change, so copy `evidenceLabel` when it is present and otherwise build the label yourself.
 4. **Keep the conventional twin in view while you build.** If the work drifts toward it, you are rebuilding the default.
 5. **Record what ships.**
 
