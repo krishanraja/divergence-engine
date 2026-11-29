@@ -86,6 +86,11 @@ export interface Spark {
     judge?: JudgeScores;
     /** Ready-to-run instruction for a downstream engine. */
     prompt: string;
+    /**
+     * The evidence label a proposal built from this spark carries, exactly as Control Center counts it for this
+     * engine's North Star: `divergent-thinker spark <id>, run <runId>`. Copy it unchanged; never hand-build it.
+     */
+    evidenceLabel: string;
 }
 export interface RunUsage {
     calls: number;

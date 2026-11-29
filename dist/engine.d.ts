@@ -151,3 +151,9 @@ export declare class DivergentEngine {
     /** Shared skeleton for the two-call provoke mode. */
     private runLite;
 }
+/**
+ * The evidence label a proposal built from a spark carries. Control Center counts this engine's North Star by it
+ * (its DIVERGENT_SPARK_LABEL accepts `divergence-engine spark` and `divergent-thinker spark`); the canon keeps the
+ * former name, so the engine emits that one.
+ */
+export declare function sparkEvidenceLabel(sparkId: string, runId: string): string;

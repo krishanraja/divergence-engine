@@ -24,6 +24,7 @@ export function compactReport(r: RunReport) {
         specificity: round(s.judge.specificity),
       },
       prompt: s.prompt,
+      evidenceLabel: s.evidenceLabel,
     })),
     stats: {
       generated: r.stats.generated,

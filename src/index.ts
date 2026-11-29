@@ -1,4 +1,4 @@
-export { DivergentEngine, type EngineDeps } from "./engine.js";
+export { DivergentEngine, sparkEvidenceLabel, type EngineDeps } from "./engine.js";
 export { AnthropicProvider, resolveRoleModels, type AnthropicProviderOptions } from "./llm/anthropic.js";
 export { ScriptedProvider } from "./llm/scripted.js";
 export { MeteredProvider, BudgetExceededError, RefusalError, type LLMProvider, type Role } from "./llm/provider.js";
