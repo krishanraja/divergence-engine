@@ -11,10 +11,13 @@ Every model starts from the middle. This one finds the middle on purpose, writes
 
 It also works as a mirror: send it any engine's output and it tells you whether that output is the consensus in disguise, or something you have already said.
 
+**Its place in Krish's second brain.** It is one of the consultants the brain calls in, beside the strategist, humour-engine and internal-auditor: it refuses the first idea on purpose, writing down what everyone would say and banning itself from going there. Its job is to spark him into life, handing back a few scored ideas that are measurably far from the consensus, and it scores any draft for sameness for free. It proposes only; every idea goes through the calling engine's own approval flow, and it counts only when Krish says yes.
+
 **Start here:**
 - [docs/WHEN-TO-USE.md](docs/WHEN-TO-USE.md): for any session in any repository. The five signals to reach for it, the five stops, which move, how to call it from where you are, and the fleet repository by repository.
 - [docs/GUIDE.md](docs/GUIDE.md): the consulting guide. The six moves in depth, the twelve lenses, conventions, and a block to paste into your AGENTS.md.
 - [docs/integration-plan.md](docs/integration-plan.md): which repos in the fleet consult it, where, in what order, and the benchmark verdict.
+- [docs/ROADMAP.md](docs/ROADMAP.md): the phases to done, all merged and live. [docs/DECISIONS.md](docs/DECISIONS.md): the decisions made so far and the lessons behind them.
 - The rest of this page: how it works and how it was verified.
 
 ## Why this exists
@@ -136,7 +139,7 @@ The package was called `divergent-thinker` until 2026-11-24. A host that install
 | `ANTHROPIC_API_KEY` | none | Required for any call that generates. Scoring with a supplied consensus needs no key. |
 | `DIVERGENT_MODEL` | `claude-opus-5-5` | Model for every role. |
 | `DIVERGENT_MODEL_<ROLE>` | | Per-role override: `PROBE`, `DIVERGE`, `ADVERSARY`, `SYNTHESIZE`, `JUDGE`, `BLEND`, `PROVOKE`. A comma-separated list is a roster the role rotates through, e.g. `DIVERGENT_MODEL_DIVERGE=claude-opus-5-5,claude-sonnet-5-5`. |
-| `DIVERGENT_EMBEDDER` | `local` | `local` (MiniLM, downloads about 23 MB once), `lexical`, or a Hugging Face model id. |
+| `DIVERGENT_EMBEDDER` | `local` | `local` (MiniLM, downloads about 23 MB once), `lexical`, `openai` (OpenAI `text-embedding-3-small`, needs `OPENAI_API_KEY`; the embedder Control Center hosts it on), or a Hugging Face model id. |
 | `DIVERGENT_HOME` | `~/.divergent` | Per-namespace memory: handed-out ideas and lens statistics. |
 | `DIVERGENT_DISABLE_FALLBACKS` | | `1` turns off server-side refusal fallbacks. |
 | `DIVERGENT_TOKEN`, `DIVERGENT_PORT`, `DIVERGENT_HOST` | | HTTP server auth and binding. |
@@ -150,7 +153,7 @@ Run options (MCP, HTTP, library): `count`, `temperament` (`grounded` / `balanced
 | Check | Status |
 |---|---|
 | Typecheck and build | Pass |
-| 22 unit and pipeline tests with a scripted model (gate, regression guard, budget ceiling, usefulness floor, namespace memory, record, provoke, score, challenge, bandit, MMR) | Pass |
+| 30 unit and pipeline tests with a scripted model (gate, regression guard, budget ceiling, usefulness floor, namespace memory, record, provoke, score, challenge, bandit, MMR, the spark evidence label) | Pass |
 | Live end-to-end run against the Claude API (`provoke`, 18 November 2026) | Pass: 12 generated, 1 rejected as a rewording, 4 selected, $0.15 |
 | Gate calibration with the real embedder (`npm run calibrate`) | Pass, table above |
 | MCP server over stdio: tool listing, zero-call scoring, clean error without a key | Pass |

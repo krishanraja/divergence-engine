@@ -432,7 +432,7 @@ export class DivergentEngine {
             usage: { calls: llm.calls, estimatedCostUsd: llm.costUsd },
         };
     }
-    // ---------------------------------------------------------------- internals
+    // Internals.
     async probe(llm, problem, context) {
         const res = await llm.structured({ role: "probe", schema: ConsensusSchema, ...probePrompt(problem, context, CONSENSUS_SIZE) });
         const clean = (xs) => [...new Set(xs.map((x) => x.trim()).filter(Boolean))];

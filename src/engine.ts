@@ -495,7 +495,7 @@ export class DivergentEngine {
     };
   }
 
-  // ---------------------------------------------------------------- internals
+  // Internals.
 
   private async probe(llm: LLMProvider, problem: string, context?: string): Promise<ConsensusMap> {
     const res = await llm.structured({ role: "probe", schema: ConsensusSchema, ...probePrompt(problem, context, CONSENSUS_SIZE) });
