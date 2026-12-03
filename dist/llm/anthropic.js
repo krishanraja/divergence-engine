@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { RefusalError, } from "./provider.js";
 /** USD per million tokens. Source: Anthropic pricing table, cached 2026-11-03. Unknown models cost 0. */
-const PRICES = {
+export const PRICES = {
     "claude-fable-5-2": { input: 8, output: 40 },
     "claude-opus-5-5": { input: 4, output: 20 },
     "claude-sonnet-5-5": { input: 2, output: 10 },
@@ -60,7 +60,7 @@ export class AnthropicProvider {
         const roster = this.models[req.role];
         const i = this.cursor[req.role] ?? 0;
         this.cursor[req.role] = i + 1;
-        const model = roster[i % roster.length];
+        const model = req.model ?? roster[i % roster.length];
         const params = {
             model,
             max_tokens: req.maxTokens ?? 16000,
@@ -94,6 +94,8 @@ export class AnthropicProvider {
         };
     }
     cost(usage) {
+        if (usage.costUsd !== undefined)
+            return usage.costUsd;
         const p = PRICES[usage.model];
         if (!p)
             return 0;
