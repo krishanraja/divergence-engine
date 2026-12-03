@@ -1,6 +1,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { z } from "zod";
 import { type CallUsage, type Effort, type LLMProvider, type Role, type StructuredRequest, type StructuredResponse } from "./provider.js";
+/** USD per million tokens. Source: Anthropic pricing table, cached 2026-11-03. Unknown models cost 0. */
+export declare const PRICES: Record<string, {
+    input: number;
+    output: number;
+}>;
 export interface AnthropicProviderOptions {
     /** Model for every role unless overridden. Default claude-opus-5-5. */
     model?: string;

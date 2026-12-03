@@ -9,11 +9,15 @@ export interface StructuredRequest<S extends z.ZodType> {
     schema: S;
     effort?: Effort;
     maxTokens?: number;
+    /** A model chosen by a router for this one call. A provider that cannot honour it ignores it. */
+    model?: string;
 }
 export interface CallUsage {
     inputTokens: number;
     outputTokens: number;
     model: string;
+    /** The exact cost when the host reports it (the fleet model route does). */
+    costUsd?: number;
 }
 export interface StructuredResponse<T> {
     data: T;
@@ -53,6 +57,32 @@ export declare class MeteredProvider implements LLMProvider {
     constructor(inner: LLMProvider, maxCalls: number);
     get name(): string;
     get remaining(): number;
+    structured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResponse<z.infer<S>>>;
+    cost(usage: CallUsage): number;
+}
+export declare class DollarBudgetExceededError extends Error {
+    readonly limitUsd: number;
+    readonly spentUsd: number;
+    constructor(limitUsd: number, spentUsd: number);
+}
+/** One dollar meter shared by every provider in a run, so several providers cannot pass it together. */
+export declare class DollarBudget {
+    readonly limitUsd: number;
+    spentUsd: number;
+    calls: number;
+    constructor(limitUsd: number);
+}
+/**
+ * Wraps a provider with a hard dollar stop. Before each call it adds a cautious estimate
+ * of that call's worst cost and refuses when the shared meter would pass the limit, so a
+ * run never spends past it as long as each call costs no more than its estimate.
+ */
+export declare class DollarBudgetProvider implements LLMProvider {
+    private readonly inner;
+    private readonly budget;
+    private readonly worstCaseUsd;
+    constructor(inner: LLMProvider, budget: DollarBudget, worstCaseUsd: (req: StructuredRequest<z.ZodType>) => number);
+    get name(): string;
     structured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResponse<z.infer<S>>>;
     cost(usage: CallUsage): number;
 }

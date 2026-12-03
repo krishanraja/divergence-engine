@@ -1,7 +1,8 @@
 export { DivergentEngine, sparkEvidenceLabel } from "./engine.js";
 export { AnthropicProvider, resolveRoleModels } from "./llm/anthropic.js";
 export { ScriptedProvider } from "./llm/scripted.js";
-export { MeteredProvider, BudgetExceededError, RefusalError } from "./llm/provider.js";
+export { MeteredProvider, BudgetExceededError, RefusalError, DollarBudget, DollarBudgetProvider, DollarBudgetExceededError } from "./llm/provider.js";
+export { FleetProvider, RoleRouterProvider, FleetError, extractJson, FLEET_PREFIX } from "./llm/fleet.js";
 export { LexicalEmbedder, CachedEmbedder, OpenAIEmbedder } from "./embed/embedder.js";
 export { createEmbedder, LocalEmbedder } from "./embed/local.js";
 export { LENSES } from "./lenses.js";

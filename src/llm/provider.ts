@@ -12,12 +12,16 @@ export interface StructuredRequest<S extends z.ZodType> {
   schema: S;
   effort?: Effort;
   maxTokens?: number;
+  /** A model chosen by a router for this one call. A provider that cannot honour it ignores it. */
+  model?: string;
 }
 
 export interface CallUsage {
   inputTokens: number;
   outputTokens: number;
   model: string;
+  /** The exact cost when the host reports it (the fleet model route does). */
+  costUsd?: number;
 }
 
 export interface StructuredResponse<T> {
@@ -78,6 +82,50 @@ export class MeteredProvider implements LLMProvider {
     this.inputTokens += res.usage.inputTokens;
     this.outputTokens += res.usage.outputTokens;
     this.costUsd += this.inner.cost(res.usage);
+    return res;
+  }
+
+  cost(usage: CallUsage): number {
+    return this.inner.cost(usage);
+  }
+}
+
+export class DollarBudgetExceededError extends Error {
+  constructor(public readonly limitUsd: number, public readonly spentUsd: number) {
+    super(`Dollar budget of $${limitUsd} would be passed (spent $${spentUsd.toFixed(4)})`);
+    this.name = "DollarBudgetExceededError";
+  }
+}
+
+/** One dollar meter shared by every provider in a run, so several providers cannot pass it together. */
+export class DollarBudget {
+  spentUsd = 0;
+  calls = 0;
+  constructor(public readonly limitUsd: number) {}
+}
+
+/**
+ * Wraps a provider with a hard dollar stop. Before each call it adds a cautious estimate
+ * of that call's worst cost and refuses when the shared meter would pass the limit, so a
+ * run never spends past it as long as each call costs no more than its estimate.
+ */
+export class DollarBudgetProvider implements LLMProvider {
+  constructor(
+    private readonly inner: LLMProvider,
+    private readonly budget: DollarBudget,
+    private readonly worstCaseUsd: (req: StructuredRequest<z.ZodType>) => number,
+  ) {}
+
+  get name(): string {
+    return this.inner.name;
+  }
+
+  async structured<S extends z.ZodType>(req: StructuredRequest<S>): Promise<StructuredResponse<z.infer<S>>> {
+    const worst = this.worstCaseUsd(req as unknown as StructuredRequest<z.ZodType>);
+    if (this.budget.spentUsd + worst > this.budget.limitUsd) throw new DollarBudgetExceededError(this.budget.limitUsd, this.budget.spentUsd);
+    this.budget.calls++;
+    const res = await this.inner.structured(req);
+    this.budget.spentUsd += this.inner.cost(res.usage);
     return res;
   }
 

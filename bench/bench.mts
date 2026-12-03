@@ -18,6 +18,13 @@
  *
  * Spends real tokens. Defaults to 3 problems, about 3 x (40 + 3) calls.
  *   ANTHROPIC_API_KEY=... npm run bench -- --problems 3 --max-calls 40
+ *
+ * Mixed-family rosters (2026-12-03): any DIVERGENT_MODEL_<ROLE> entry written
+ * fleet/<model> goes to Control Center's fleet model route (DIVERGENT_FLEET_TOKEN), so a
+ * role can rotate through Claude and cheaper families. The naive and strong controls stay
+ * on one Claude model (DIVERGENT_CONTROL_MODEL, default claude-opus-5-5) whatever the
+ * rosters say, so the pass rule compares the engine with the best single Claude call.
+ * --max-usd is one hard dollar stop across every call in the run, checked before each call.
  */
 import { parseArgs } from "node:util";
 import { writeFile } from "node:fs/promises";
@@ -25,7 +32,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { z } from "zod";
 import { DivergentEngine } from "../src/engine.js";
-import { AnthropicProvider } from "../src/llm/anthropic.js";
+import { AnthropicProvider, PRICES } from "../src/llm/anthropic.js";
+import { RoleRouterProvider, FLEET_PREFIX } from "../src/llm/fleet.js";
+import { DollarBudget, DollarBudgetProvider, DollarBudgetExceededError, type StructuredRequest } from "../src/llm/provider.js";
 import { createEmbedder } from "../src/embed/local.js";
 import { mean } from "../src/util.js";
 import { LENSES } from "../src/lenses.js";
@@ -45,11 +54,25 @@ const { values } = parseArgs({
     count: { type: "string", default: "5" },
     "max-calls": { type: "string", default: "40" },
     out: { type: "string", default: "bench-result.json" },
+    "max-usd": { type: "string", default: "10" },
+    label: { type: "string", default: "" },
   },
 });
 
 const n = Number(values.count);
-const provider = new AnthropicProvider();
+const CONTROL = process.env.DIVERGENT_CONTROL_MODEL ?? "claude-opus-5-5";
+const budget = new DollarBudget(Number(values["max-usd"]));
+// The worst a call can cost, priced as the dearest Claude model in the price table: its
+// whole prompt at the input price (3 characters a token, which overcounts) and its whole
+// output ceiling at the output price. A fleet call is far cheaper, so this only errs safe.
+const dearest = Object.values(PRICES).reduce((a, b) => (b.output > a.output ? b : a));
+const worst = (req: StructuredRequest<z.ZodType>) =>
+  ((req.system.length + req.user.length) / 3 * dearest.input + (req.maxTokens ?? 16000) * dearest.output) / 1_000_000;
+const claude = new AnthropicProvider();
+const rosters = Object.entries(process.env).filter(([k, v]) => k.startsWith("DIVERGENT_MODEL") && v?.includes(FLEET_PREFIX));
+const provider = new DollarBudgetProvider(rosters.length ? new RoleRouterProvider(claude) : claude, budget, worst);
+const control = new DollarBudgetProvider(claude, budget, worst);
+const rosterNote = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("DIVERGENT_MODEL")));
 const embedder = await createEmbedder(undefined, (m) => console.error(`warning: ${m}`));
 const engine = new DivergentEngine({ provider, embedder, archiveRoot: path.join(tmpdir(), `divergent-bench-${Date.now()}`) });
 
@@ -58,16 +81,21 @@ const engine = new DivergentEngine({ provider, embedder, archiveRoot: path.join(
 const BaselineSchema = z.object({ ideas: z.array(z.object({ title: z.string(), mechanism: z.string() })) });
 
 const rows = [];
+let stopped: string | null = null;
 for (const problem of PROBLEMS.slice(0, Number(values.problems))) {
   console.error(`\n> ${problem}`);
-  const baseline = await provider.structured({
+  const spentBefore = budget.spentUsd;
+  try {
+  const baseline = await control.structured({
+    model: CONTROL,
     role: "diverge",
     schema: BaselineSchema,
     system: "You are a highly creative strategist.",
     user: `${problem}\n\nGive me ${n} creative, original, non-obvious ideas. Each needs a title and a two to four sentence mechanism.`,
   });
   const report = await engine.run({ problem, count: n, maxCalls: Number(values["max-calls"]), remember: false });
-  const strong = await provider.structured({
+  const strong = await control.structured({
+    model: CONTROL,
     role: "diverge",
     schema: IdeasSchema,
     ...divergePrompt({
@@ -97,9 +125,19 @@ for (const problem of PROBLEMS.slice(0, Number(values.problems))) {
       meanUsefulness: mean(r.map((x) => x.judge?.usefulness ?? 0)),
     };
   };
-  const row = { problem, naive: arm("naive"), strong: arm("strong"), engine: arm("engine"), engineCostUsd: report.usage.estimatedCostUsd, engineCalls: report.usage.calls };
+  const row = {
+    problem, naive: arm("naive"), strong: arm("strong"), engine: arm("engine"),
+    engineCostUsd: report.usage.estimatedCostUsd, engineCalls: report.usage.calls,
+    problemCostUsd: Math.round((budget.spentUsd - spentBefore) * 10000) / 10000,
+  };
   console.error(JSON.stringify(row, null, 2));
   rows.push(row);
+  } catch (e) {
+    if (!(e instanceof DollarBudgetExceededError)) throw e;
+    stopped = e.message;
+    console.error(`stopped: ${e.message}`);
+    break;
+  }
 }
 
 const wins = rows.filter(
@@ -108,6 +146,7 @@ const wins = rows.filter(
     r.engine.outsideConsensus >= r.strong.outsideConsensus &&
     r.strong.meanUsefulness - r.engine.meanUsefulness <= 0.5,
 ).length;
-const verdict = wins > rows.length / 2 ? "PASS" : "FAIL";
-console.log(`\n${verdict}: engine beat the prompt-matched single call on ${wins}/${rows.length} problems`);
-await writeFile(values.out!, JSON.stringify({ verdict, wins, rows }, null, 2));
+const verdict = stopped ? "STOPPED" : wins > rows.length / 2 ? "PASS" : "FAIL";
+const totals = { costUsd: Math.round(budget.spentUsd * 10000) / 10000, calls: budget.calls, maxUsd: budget.limitUsd };
+console.log(`\n${verdict}: engine beat the prompt-matched single call on ${wins}/${rows.length} problems ($${totals.costUsd}, ${totals.calls} calls)`);
+await writeFile(values.out!, JSON.stringify({ label: values.label, verdict, wins, stopped, control: CONTROL, rosters: rosterNote, totals, rows }, null, 2));
