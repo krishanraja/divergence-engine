@@ -1,0 +1,99 @@
+{
+  "label": "mixed-generation",
+  "verdict": "FAIL",
+  "wins": 0,
+  "stopped": null,
+  "control": "claude-opus-5-5",
+  "rosters": {
+    "DIVERGENT_MODEL_PROVOKE": "claude-opus-5-5,fleet/bedrock/openai.gpt-oss-120b-1:0,fleet/bedrock/deepseek.v3.2,fleet/bedrock/qwen.qwen3-next-80b-a3b",
+    "DIVERGENT_MODEL_DIVERGE": "claude-opus-5-5,fleet/bedrock/openai.gpt-oss-120b-1:0,fleet/bedrock/deepseek.v3.2,fleet/bedrock/qwen.qwen3-next-80b-a3b"
+  },
+  "totals": {
+    "costUsd": 2.8343,
+    "calls": 81,
+    "maxUsd": 6.79
+  },
+  "rows": [
+    {
+      "problem": "How can an independent bakery compete with supermarkets?",
+      "naive": {
+        "meanScore": 0.48552425279798683,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.0242355384158048,
+        "meanOriginality": 2.6,
+        "meanUsefulness": 3
+      },
+      "strong": {
+        "meanScore": 0.6639888580085849,
+        "outsideConsensus": 1,
+        "meanRemoteness": 0.957050909709659,
+        "meanOriginality": 3.8,
+        "meanUsefulness": 3.4
+      },
+      "engine": {
+        "meanScore": 0.6197006715404748,
+        "outsideConsensus": 1,
+        "meanRemoteness": 0.9425107596463789,
+        "meanOriginality": 3.4,
+        "meanUsefulness": 3.4
+      },
+      "engineCostUsd": 0.7918,
+      "engineCalls": 23,
+      "problemCostUsd": 0.9441
+    },
+    {
+      "problem": "How should a B2B software company reduce customer churn?",
+      "naive": {
+        "meanScore": 0.49278469088839894,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.1408674608889053,
+        "meanOriginality": 2.2,
+        "meanUsefulness": 3.6
+      },
+      "strong": {
+        "meanScore": 0.6811199935004627,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.1894281096831794,
+        "meanOriginality": 3.8,
+        "meanUsefulness": 3.6
+      },
+      "engine": {
+        "meanScore": 0.6396778876029033,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.3384107707415684,
+        "meanOriginality": 3.6,
+        "meanUsefulness": 3
+      },
+      "engineCostUsd": 0.8097,
+      "engineCalls": 23,
+      "problemCostUsd": 0.9836
+    },
+    {
+      "problem": "Hooks for a short video about AI anxiety among senior leaders",
+      "naive": {
+        "meanScore": 0.5357409139780384,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.0221433483955396,
+        "meanOriginality": 2.4,
+        "meanUsefulness": 3.8
+      },
+      "strong": {
+        "meanScore": 0.7725622175825373,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.268842621630122,
+        "meanOriginality": 4.2,
+        "meanUsefulness": 4
+      },
+      "engine": {
+        "meanScore": 0.6256699751238601,
+        "outsideConsensus": 1,
+        "meanRemoteness": 1.3018443549003762,
+        "meanOriginality": 3.2,
+        "meanUsefulness": 3.2
+      },
+      "engineCostUsd": 0.769,
+      "engineCalls": 23,
+      "problemCostUsd": 0.9066
+    }
+  ]
+}

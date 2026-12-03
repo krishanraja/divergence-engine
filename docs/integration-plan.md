@@ -173,3 +173,18 @@ Three arms per problem, five ideas each, pooled and scored by one blind judge ag
 **What it changes in this plan:** nothing in the ordering. It confirms the cost ladder. The real test is still Phase 0: whether you approve plays the engine produces.
 
 **To strengthen it:** rerun on all five problems with two judge passes and a different-family judge (`DIVERGENT_MODEL_JUDGE`), and replace the binary outside-consensus criterion with mean distance.
+
+### Mixed-family replay, 3 December 2026
+
+**Mixed generation: FAIL, 0 of 3. Mixed probe: PASS 3 of 3 on paper, inconclusive.** Same three problems, controls unchanged on Opus 5.5, one $10 stop across both runs ($6.04 spent). Comparison and caveats: [benchmarks/2026-12-03-mixed-comparison.md](benchmarks/2026-12-03-mixed-comparison.md).
+
+| Run | Divergence score (engine / strong) | Blind originality | Usefulness | Engine cost per problem |
+|---|---|---|---|---|
+| 18 Nov, Claude only | **0.736** / 0.668 | **4.00** / 3.80 | **3.53** / 3.40 | $1.08 |
+| Mixed probe | **0.764** / 0.701 | **4.27** / 4.00 | **3.93** / 3.67 | $0.90 |
+| Mixed generation | 0.628 / **0.706** | 3.40 / **3.93** | 3.20 / **3.67** | $0.79 |
+
+- Rotating gpt-oss-120b, deepseek-v3.2 and qwen3-next-80b into `diverge` and `provoke` cut cost per problem by 27% and lost to the single call on every problem, on originality and usefulness both.
+- The mixed-probe run scored distance on the lexical fallback because the local embedder could not load, and only 2 of its 81 calls reached a fleet model, so it says little about the mix.
+
+**What it changes in this plan:** nothing live. Generation stays on Claude. A clean probe rerun is optional and would save little.

@@ -6,6 +6,7 @@ Every decision and lesson here comes from this repository's own record: its comm
 
 | Date | Decision | Who | Source |
 |---|---|---|---|
+| 2026-12-03 | Generation (`diverge`, `provoke`) stays on Claude: a mixed-family roster on those roles lost the bench 0 of 3 against the prompt-matched single call, with originality and usefulness both down, for a 27% saving. The mixed-probe result is inconclusive (lexical fallback, 2 fleet calls) and changes nothing live. | build, from Krish's approved replay | docs/benchmarks/2026-12-03-mixed-comparison.md |
 | 2026-11-18 | The novelty gate calibrates per run from the consensus cluster's spread, never a fixed distance threshold; the factors per temperament were measured with `npm run calibrate` (a first factor of 1.0 rejected half the good ideas). | build | README, "The novelty gate"; commit dd44630 |
 | 2026-11-18 | The benchmark control is a prompt-matched single call, not a naive prompt; the synthesis step commits to one binding decision; any role can rotate through a roster of models. All three came from a source-level read of dialectica. | build | README, reference repos table; commit 1e05497 |
 | 2026-11-18 | Originality is the judge's job; embedding distance only gates rewordings, and the score is a weighted geometric mean so no single axis carries an idea. | build | README, "Scoring"; llm_aut_study row |
