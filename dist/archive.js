@@ -9,6 +9,14 @@ export function divergentHome() {
 function safeNamespace(ns) {
     return ns.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || "default";
 }
+/**
+ * Only a namespace that has never been written reads as empty. A corrupt line or an
+ * unreadable file fails loudly: reading it as empty would score every idea as new
+ * against this namespace and let the next save overwrite the lens history.
+ */
+function isMissing(err) {
+    return err?.code === "ENOENT";
+}
 export class FileMemoryStore {
     root;
     id = "file";
@@ -26,8 +34,10 @@ export class FileMemoryStore {
                 .filter(Boolean)
                 .map((l) => JSON.parse(l));
         }
-        catch {
-            return [];
+        catch (err) {
+            if (isMissing(err))
+                return [];
+            throw err;
         }
     }
     async appendSparks(ns, entries) {
@@ -40,8 +50,10 @@ export class FileMemoryStore {
         try {
             return JSON.parse(await readFile(path.join(this.dir(ns), "lenses.json"), "utf8"));
         }
-        catch {
-            return {};
+        catch (err) {
+            if (isMissing(err))
+                return {};
+            throw err;
         }
     }
     async saveLensStats(ns, stats) {

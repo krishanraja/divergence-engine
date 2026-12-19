@@ -198,3 +198,19 @@ test("toStrictJsonSchema closes every object and requires every field", async ()
   assert.deepEqual(js.required.sort(), ["conventionalTwin", "counterIdea", "fatalFlaw"]);
   assert.equal(js.properties.counterIdea.additionalProperties, false);
 });
+
+test("file memory: a missing namespace reads empty, a corrupt one fails loudly", async () => {
+  const { mkdtemp, mkdir: mk, writeFile: wf } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { FileMemoryStore } = await import("../src/archive.js");
+  const root = await mkdtemp(join(tmpdir(), "de-mem-"));
+  const store = new FileMemoryStore(root);
+  assert.deepEqual(await store.loadSparks("fresh"), []);
+  assert.deepEqual(await store.loadLensStats("fresh"), {});
+  await mk(join(root, "broken"), { recursive: true });
+  await wf(join(root, "broken", "sparks.jsonl"), '{"text":"ok"}\n{not json\n');
+  await wf(join(root, "broken", "lenses.json"), "{not json");
+  await assert.rejects(store.loadSparks("broken"));
+  await assert.rejects(store.loadLensStats("broken"));
+});
