@@ -48,6 +48,15 @@ export interface MemoryStore {
   saveLensStats(namespace: string, stats: Record<string, LensStats>): Promise<void>;
 }
 
+/**
+ * Only a namespace that has never been written reads as empty. A corrupt line or an
+ * unreadable file fails loudly: reading it as empty would score every idea as new
+ * against this namespace and let the next save overwrite the lens history.
+ */
+function isMissing(err: unknown): boolean {
+  return (err as NodeJS.ErrnoException | undefined)?.code === "ENOENT";
+}
+
 export class FileMemoryStore implements MemoryStore {
   readonly id = "file";
   constructor(private readonly root = divergentHome()) {}
@@ -63,8 +72,9 @@ export class FileMemoryStore implements MemoryStore {
         .split("\n")
         .filter(Boolean)
         .map((l) => JSON.parse(l) as ArchivedSpark);
-    } catch {
-      return [];
+    } catch (err) {
+      if (isMissing(err)) return [];
+      throw err;
     }
   }
 
@@ -77,8 +87,9 @@ export class FileMemoryStore implements MemoryStore {
   async loadLensStats(ns: string): Promise<Record<string, LensStats>> {
     try {
       return JSON.parse(await readFile(path.join(this.dir(ns), "lenses.json"), "utf8"));
-    } catch {
-      return {};
+    } catch (err) {
+      if (isMissing(err)) return {};
+      throw err;
     }
   }
 
