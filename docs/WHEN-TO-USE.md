@@ -67,7 +67,7 @@ Shipped something? -> record it (free).
 | You are | Door | Notes |
 |---|---|---|
 | A growth engine's scheduled run | `POST /api/growth/engines/<slug>/divergent` on the engine's own bearer | check `features.divergent` in capabilities first |
-| A session in a growth repository | `python3 growth.py divergent <op> ...` (growth-heartside, growth-makeyourmindup) or `npm run divergent -- <op> ...` (growth-mindmake) | same flags everywhere, below |
+| A session in a growth repository | `python3 growth.py divergent <op> ...` (growth-heartside, growth-makeyourmindup, growth-full-time) or `npm run divergent -- <op> ...` (growth-mindmake, growth-legibility) | same flags everywhere, below |
 | A session in content-engine | `python3 scripts/post-pack/divergent.py <op> ...` | paid moves check the $15 chain cap first |
 | Any of Krish's own Claude sessions (claude.ai, Claude Code cloud, Codex) | Control Center connector tools `divergent_score`, `divergent_record`, `divergent_run` | pass the consuming engine's slug as `namespace` so memory is shared |
 | A machine with the repo checked out and an Anthropic key | the local MCP server (`claude mcp add divergent -- node dist/mcp.js`) or the CLI | memory stays on that machine |
