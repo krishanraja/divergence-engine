@@ -155,7 +155,7 @@ const engine = await createEngine();
 const { sparks } = await engine.provoke({ problem, namespace: "content-engine-ideas", target: "writing" });
 ```
 
-### Through Control Center (built, live when control-center#963 merges)
+### Through Control Center (live since 18 November 2026)
 
 Growth runners hold no model keys, by design, so the fleet reaches the engine through Control Center, built the same way as the humour route: Control Center's key, your own bearer, daily caps, every call metered as `divergent-<caller>`.
 

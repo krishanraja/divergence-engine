@@ -1,5 +1,7 @@
 # Roadmap to done
 
+> **Done, kept as a record.** Every phase below was finished on 18 November 2026, and repositories carry the names of that day. [NOW.md](../NOW.md) holds the next move and [WHEN-TO-USE.md](WHEN-TO-USE.md) the current callers.
+
 As of 2026-11-18. Phase 0 is complete: the engine works live, beat a prompt-matched single call, and Krish approved both of its first plays (the North Star's first reading).
 
 **Done means:** every engine that should consult this one can do it with no person in a session, the walls hold, and the North Star is counted by Control Center automatically, not by hand.

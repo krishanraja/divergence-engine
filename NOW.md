@@ -1,24 +1,63 @@
 ---
-as_of: 2026-11-18
+repo: krishanraja/divergence-engine
+product: divergence-engine (ideas outside the consensus, and a sameness score)
+as_of: 2026-12-21
+head: cfa945d
+lifecycle: live
+production_url: none
+state_doc: README.md
+history_log: docs/history/LOG.md
+truth_files: [docs/NORTH_STAR.md]
+authority_order: [AGENTS.md, docs/NORTH_STAR.md, README.md, docs/WHEN-TO-USE.md, docs/GUIDE.md]
+steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOOK.md
 ---
 
-# NOW: divergence-engine (formerly divergent-thinker)
+# divergence-engine (formerly divergent-thinker): where it is right now
 
-**What it is.** The fleet's divergent thinking engine. Other engines consult it when the default answer is not good enough: it maps the consensus, generates away from it, attacks the survivors, judges blind, and returns a few scored ideas that are far from the middle and from each other. It also scores any engine's outputs for how close they sit to the consensus or to what that engine already shipped.
+## What it is
 
-## Where it is right now
+The fleet's divergent thinking engine. Other engines consult it when the default answer is not good enough: it maps the consensus, generates away from it, attacks the survivors, judges blind, and returns a few scored ideas that are far from the middle and from each other. It also scores any engine's outputs for how close they sit to the consensus or to what that engine already shipped.
+
+## Who it is for and why it matters for Mindmake
+
+It is for the fleet's own engines and Krish's own sessions, not a buyer. It counts only when Krish approves an idea it made. What it shows a Mindmake buyer: a model left alone gives everyone the same answer, and that can be measured and beaten.
+
+## Where it is right now (as of 2026-12-21)
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":3,"current":0,"current_as_of":"2026-11-30","current_source":"Control Center growth_engine_proposals approved by Krish this ISO week whose evidence carries a divergence-engine spark label","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Engine-made ideas Krish approves per week, across the fleet: 0, against 3 this week, on the way to 5 by 28 December 2026. Everything else pauses unless it moves the number.
 
-v0.1 on `main`. MCP server, HTTP API, CLI and library. 30 tests pass (29 November). The novelty gate is calibrated on real embeddings. A live run against the Claude API works end to end (`provoke`, about $0.15). The live benchmark passed 3 of 3 against a prompt-matched single call (18 November): further from the consensus every time, usefulness held, originality mixed. A full `diverge` costs about $1. Details in [docs/integration-plan.md](docs/integration-plan.md#benchmark-result).
+- **The gap: no approval has shown since the two on 18 November.** Control Center's reader ran on 21 December and found the value and the urgency unchanged. It rewrites the line above only when one of them moves, so the line still carries 30 November. The deadline is Monday 28 December, one week away. The tool is built and hosted; what is missing is a spark in front of Krish that they say yes to. (2026-12-21)
+- **Live since 18 November.** Control Center hosts the engine, and growth-heartside, growth-mindmake, growth-makeyourmindup and content-engine can each call it on demand. The growth engines ask for recovery plays by themselves at U4 and U5. How many of those plays reached Krish, and what stopped the rest, is unverified as of 21 December.
+- **Built and checked.** v0.1 with an MCP server, HTTP API, CLI and library. 37 tests and the typecheck pass (run 2026-12-21). The 18 November benchmark passed 3 of 3 against a prompt-matched single call: further from the consensus every time, usefulness held, originality mixed ([the result](docs/integration-plan.md#benchmark-result)).
+- **Generation stays on Claude.** Mixing in cheaper model families failed 0 of 3 on 3 December ([comparison](docs/benchmarks/2026-12-03-mixed-comparison.md)).
 
-**Docs.** [docs/WHEN-TO-USE.md](docs/WHEN-TO-USE.md) tells any session in any repository when and how to consult it; [docs/GUIDE.md](docs/GUIDE.md) goes deeper; [docs/ROADMAP.md](docs/ROADMAP.md) is the path to done.
+## What changed recently
 
-**North Star (Ruling, Krish, 2026-11-18).** Engine-made ideas Krish approves per week across the fleet ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)). Counted by Control Center's North Star reader since 18 November; [docs/approvals.md](docs/approvals.md) keeps the weeks before it and the readings since.
+- 2026-12-21 Documentation checked against the code and Control Center. This file takes the steward's shape and now carries what the notes in `now-notes/` said; [docs/history/LOG.md](docs/history/LOG.md) lists them. They stay in place because [docs/DECISIONS.md](docs/DECISIONS.md) cites them by path.
+- 2026-12-19 A corrupt memory file used to read as an empty namespace, so every idea scored as new and the next save overwrote the history. Now only a missing file reads as empty, and anything else fails loudly (pull request 16, merged). A host with its own memory store, such as Control Center, is unchanged.
+- 2026-12-03 The mixed-family replay ran for $6.04 under a $10 stop. Cheaper generation lost originality and usefulness for a 27% saving. The mixed-probe run is inconclusive, because the real embedder could not load.
+- 2026-11-29 Every spark carries its label ready made as `evidenceLabel`, so no caller has to build the text Control Center counts. It has not reached Control Center's callers yet: see the pin below.
 
-**Next.** Control Center bumps its divergence-engine pin so every spark's ready-made `evidenceLabel` reaches every caller on its route, and the consumers copy it instead of building the label. Phases 1 to 5 of [docs/ROADMAP.md](docs/ROADMAP.md) are merged and live; decisions so far are in [docs/DECISIONS.md](docs/DECISIONS.md). The closeout notes in `now-notes/` since 18 November are not folded in here yet: this repository does not run the fleet's closeout fold.
+## What is next and what is waiting on Krish
 
-**Live (18 November).** Control Center hosts it (control-center#963 merged, migration applied). All four consumers are on main: growth-heartside, growth-mindmake, growth-makeyourmindup and content-engine, each with an at-will command. The canon sentence and four skill lines are admitted (ai-harness#284). The gate calibrates itself on the first `divergent_score` call against Control Center's embedder.
+- Next (2026-12-21): a control-center session counts, by week since 23 November, the recovery plays the growth engines asked for, filed, held at a wall or had rejected, fixes the first point where they stop, and puts the best play that passes its venture's walls to Krish. Proof before Monday 28 December: the counts in `docs/approvals.md` and one spark-labelled proposal on Krish's list.
+- North Star check (2026-12-21): holds.
+- Open, any control-center session: move the pin in control-center `package.json` past 29 November (it is still at `8544b8d`), so `evidenceLabel` reaches every caller on its route. Move the dependency key and imports to `divergence-engine` in the same change. Until then callers build the label themselves, and both label names count. Clears when that change merges.
+- Waiting on Krish: revoke the API key used for the 18 November benchmark run. They said they were doing it; whether it is done is unverified as of 21 December. Clears on their word.
+- Waiting on Krish: whether a probe rerun with the real embedder is worth about $3.20. Default without an answer: no rerun, and generation stays on Claude.
+- Waiting on Krish: add the repository secret the docs steward runs on, so its nightly job can be installed here (issue 18). Until then, a session that changes this repository updates this file itself.
 
-**Waiting on Krish.**
-- Revoke the API key used for the 18 November benchmark run (he is doing this).
+## Read next
+
+- [docs/NORTH_STAR.md](docs/NORTH_STAR.md): the number, and what counts as an approval.
+- [docs/WHEN-TO-USE.md](docs/WHEN-TO-USE.md): whether to consult it, which move, and how to call it from any repository.
+- [docs/GUIDE.md](docs/GUIDE.md): the six moves in depth.
+- [README.md](README.md): how it works and how it was verified.
+- [docs/approvals.md](docs/approvals.md): the ideas put to Krish and the weekly readings.
+- [docs/DECISIONS.md](docs/DECISIONS.md): what was decided, and why.
+
+## Do not trust
+
+- [docs/integration-plan.md](docs/integration-plan.md) above its benchmark result: the plan of 18 November, carried out since. [docs/WHEN-TO-USE.md](docs/WHEN-TO-USE.md) holds the current callers.
+- [docs/ROADMAP.md](docs/ROADMAP.md): a record of phases that are all done, under the names of the time.
+- The `Next:` lines in `now-notes/`: each is finished or carried above.

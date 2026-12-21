@@ -12,3 +12,7 @@ It was the North Star's source until Control Center tagged engine-sourced propos
 **Week of 2026-11-16: 2 approved.** The first reading, and week one of the ladder.
 
 **Week of 2026-11-23: 0 approved,** per Control Center's reader as of 2026-11-25 (a mid-week reading; the state line in `NOW.md` carries the latest).
+
+**Week of 2026-11-30: 0 approved,** per the same reader as of 2026-11-30, the Monday.
+
+**Since then:** on 2026-12-21 the reader reported no change from 0. The weeks between have not been counted here one by one; that count is the `Next` in `NOW.md`.
