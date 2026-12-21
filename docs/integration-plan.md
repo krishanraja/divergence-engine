@@ -1,5 +1,7 @@
 # Integration plan: who consults divergence-engine, where, and when
 
+> **Carried out, kept as a record.** This is the plan of 18 November 2026, with the repository names and numbers of that day. Phases 0 to 3 are done. For who calls the engine now, read [WHEN-TO-USE.md](WHEN-TO-USE.md); for the next move, [NOW.md](../NOW.md). The [benchmark result](#benchmark-result) below is still the current one.
+
 As of 2026-11-18. Built from a source-level read of ai-harness, control-center, content-engine, inspirationhouse, content-watcher, humour-engine, the five growth-* repos, mindmake, AEO-Engine, hunter, higgsfield-generator and krish-clone. Every load-bearing claim below was checked by an independent verifier told to refute it. Corrections from that pass are folded in.
 
 ## The call

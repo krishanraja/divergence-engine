@@ -58,7 +58,7 @@ Shipped something? -> record it (free).
 | `map` | what most people and models would say, and the assumptions they share | 1 | cents | about 20 s |
 | `provoke` | a few fresh ideas outside the consensus, different from each other | 2 | about $0.15 (measured) | about 90 s |
 | `challenge` | the conventional twin of your idea, its fatal flaw, a rival idea, a stronger mutation | 3 | cents | about 60 s |
-| `diverge` | the full run: scored sparks with lineage, the twin each beats, the flaw each survived, a ready-to-run prompt | about 25 | $0.91 to $1.37 (measured) | about 4 min |
+| `diverge` | the full run: scored sparks with lineage, the twin each beats, the flaw each survived, a ready-to-run prompt | about 25 | $0.91 to $1.37 (measured) | about 4 min through Control Center, which stops new work at 240 s; about 10 min run locally |
 
 ---
 
@@ -85,11 +85,11 @@ Shipped something? -> record it (free).
 | growth-mindmake | U4 and U5 routes to good meetings; the weekly experiment against the default; generic pitch openers (shadow) | `diverge`, `map`, `score`, `challenge` | `growth-mindmake`, `growth-mindmake:pitches` | live, #146 |
 | growth-makeyourmindup | U4 and U5 borrowed-audience plays; the hook guard before the mix plan; recording live posts | `diverge`, `score`, `record` | `growth-makeyourmindup`, `growth-makeyourmindup:hooks` | live, #132 |
 | content-engine | the daily wildcard; the repeat guard beside `repeat_review`; a piece's angle before the lock; directed shoots | `provoke`, `score`, `record`, `map`, `challenge` | `content-engine:ideas` and lanes | live, #849 |
-| growth-legibility, growth-fulltime | the same as the other growth engines | as above | their slugs | held: wire on release, copying growth-heartside |
+| growth-legibility, growth-full-time | the same as the other growth engines | as above | their slugs | wired in both; idle while Krish holds the engines |
 | Krish's own sessions | strategy-brief alternatives, the sharper alternative to a call, design's divergence arm, a reset after rejected mocks | `map`, `challenge`, `score`, one `diverge` arm | the venture's slug | connector tools, live |
 | strategist | `map` to see the consensus on a portfolio call before it is made; `challenge` on the lead recovery play before it reaches Krish | `map`, `challenge` | `strategist` | live: a specialist engine, through the Control Center engine route; first `challenge` calls answered on 2026-11-24 (strategist `state/plays.json`) |
 | internal-auditor | tell whether a repository's additions are novel or rehashed instructions, against what it already holds | `score` only (free) | `internal-auditor` | live: a specialist engine, through the Control Center engine route; a `score` call done on 2026-11-29 (internal-auditor `state/routing.jsonl`) |
-| AEO-Engine | flag recommendation angles that only repeat the first-cited pages, as a flag, never a filter | `score` | `aeo-engine` | optional; never on the questions it measures |
+| answers-engine (formerly AEO-Engine) | flag recommendation angles that only repeat the first-cited pages, as a flag, never a filter | `score` | `aeo-engine` | optional; never on the questions it measures |
 | hunter | catch boilerplate cover-letter hooks | `score` | `hunter` | optional; its generation is anchored to evidence on purpose |
 | higgsfield work | concept stage of a thumbnail or faceless video, before any generation spend | `provoke` with `target: design` or `video` | the venture's slug | from a session, through the connector |
 | humour-engine | downstream partner: divergence-engine makes comic variants, humour-engine checks they land | none inside it | none | never its judge |

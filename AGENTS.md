@@ -10,7 +10,9 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): engi
 - Only Krish changes it.
 <!-- north-star:end -->
 
-Read `NOW.md` first, then `README.md` and `docs/GUIDE.md`. Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` and a dated North Star check line.
+**The outcome is an engine-made idea Krish approves.** A better gate, a cheaper run or a cleaner document counts only when it puts a stronger spark in front of them. Start from the `Next` line in `NOW.md`, and finish it or say what stopped you.
+
+Read `NOW.md` first, then `README.md` and `docs/GUIDE.md`. Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` and a dated North Star check line. No closeout fold runs here, so carry the note into `NOW.md` in the same pull request.
 
 ## Rules
 
