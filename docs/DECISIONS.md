@@ -1,6 +1,6 @@
 # Decisions and lessons
 
-Every decision and lesson here comes from this repository's own record: its commits, `NOW.md`, `now-notes/` and `docs/`. Each names its source. Newest last. Only Krish changes the North Star ([NORTH_STAR.md](NORTH_STAR.md)); this file records what was decided, never a new decision.
+Every decision and lesson here comes from this repository's own record: its commits, `NOW.md`, its closeout notes (`docs/history/closeout-notes/`) and `docs/`. Each names its source. Newest last. Only Krish changes the North Star ([NORTH_STAR.md](NORTH_STAR.md)); this file records what was decided, never a new decision.
 
 ## Decisions
 
@@ -17,15 +17,15 @@ Every decision and lesson here comes from this repository's own record: its comm
 | 2026-11-18 | Every consumer reaches the engine through Control Center, because the growth runners hold no model keys; the hosted engine uses Control Center's OpenAI embedder, since the local model's runtime (548 MB) exceeds Vercel's 250 MB function limit. | build | docs/ROADMAP.md, "Constraints" |
 | 2026-11-18 | `dist/` is committed so Control Center installs a pinned tarball with no build step. | build | commit 8544b8d; AGENTS.md rule 6 |
 | 2026-11-18 | Every engine-sourced proposal carries one evidence item labelled `divergent-thinker spark <id>, run <run>`, which Control Center's reader counts. | build | docs/ROADMAP.md, Phase 5 |
-| 2026-11-24 | The package is renamed `divergence-engine`; the old `divergent` and `divergent-mcp` commands stay, and the evidence label keeps the `divergent-thinker spark` text Control Center counts. | build, after the fleet rename (Ruling, Krish, 2026-11-24) | now-notes/2026-11-24-package-name.md; commit a7a7554 |
-| 2026-11-24 | CI runs the repository's own checks on every pull request and on main, and the weekly branch sweep is copied byte for byte from ai-harness. | build | now-notes/2026-11-24-ci-and-sweep.md; commit 6ecead0 |
-| 2026-11-29 | Every spark carries its label ready made as `evidenceLabel`, so no consumer builds it by hand; `docs/approvals.md` becomes history, with Control Center's reader the source. | build | now-notes/2026-11-29-docs-truth.md; commits 41e90a8, 32f5679 |
+| 2026-11-24 | The package is renamed `divergence-engine`; the old `divergent` and `divergent-mcp` commands stay, and the evidence label keeps the `divergent-thinker spark` text Control Center counts. | build, after the fleet rename (Ruling, Krish, 2026-11-24) | docs/history/closeout-notes/2026-11-24-package-name.md; commit a7a7554 |
+| 2026-11-24 | CI runs the repository's own checks on every pull request and on main, and the weekly branch sweep is copied byte for byte from ai-harness. | build | docs/history/closeout-notes/2026-11-24-ci-and-sweep.md; commit 6ecead0 |
+| 2026-11-29 | Every spark carries its label ready made as `evidenceLabel`, so no consumer builds it by hand; `docs/approvals.md` becomes history, with Control Center's reader the source. | build | docs/history/closeout-notes/2026-11-29-docs-truth.md; commits 41e90a8, 32f5679 |
 
 ## Lessons
 
 | Date | Lesson | Where it is held | Source |
 |---|---|---|---|
-| 2026-11-18 | Check every spark against the consuming venture's own walls before Krish sees it: a Heartside spark pitched AI-painted portraits to communities that ban AI art, and another needed a consent fix (never a client's photo). | GUIDE and WHEN-TO-USE: each consumer checks its walls | now-notes/2026-11-18-phase0.md |
-| 2026-11-18 | Reject an idea missing any of its four parts; one live spark came back without its reason. | `src/engine.ts`, the `rejected_incomplete` status | now-notes/2026-11-18-phase0.md; commit de1a3f7 |
+| 2026-11-18 | Check every spark against the consuming venture's own walls before Krish sees it: a Heartside spark pitched AI-painted portraits to communities that ban AI art, and another needed a consent fix (never a client's photo). | GUIDE and WHEN-TO-USE: each consumer checks its walls | docs/history/closeout-notes/2026-11-18-phase0.md |
+| 2026-11-18 | Reject an idea missing any of its four parts; one live spark came back without its reason. | `src/engine.ts`, the `rejected_incomplete` status | docs/history/closeout-notes/2026-11-18-phase0.md; commit de1a3f7 |
 | 2026-11-18 | `bannedWords` is a kill list for ideas, never a list of words another check guards: two consumers sent words like "Krish" and "research" and would have rejected almost every idea. | docs/ROADMAP.md, Phase 3; GUIDE | commit 72804b6 |
 | 2026-11-18 | The live benchmark passed 3 of 3 against a prompt-matched single call: further from the consensus every time with usefulness held, but blind originality was mixed, so the honest claim is the narrower one. | README, "Verification status" | docs/integration-plan.md; docs/benchmarks/2026-11-18-three-arm.json |
