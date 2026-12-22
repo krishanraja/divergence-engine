@@ -15,4 +15,4 @@ It was the North Star's source until Control Center tagged engine-sourced propos
 
 **Week of 2026-11-30: 0 approved,** per the same reader as of 2026-11-30, the Monday.
 
-**Since then:** on 2026-12-21 the reader reported no change from 0. Read again on 2026-12-22: no spark-labelled play has been decided since 18 November. 17 are filed and waiting, by week from 2026-11-16: 2, 4, 3, 4, 3, 1.
+**Since then: 0 approved.** On 2026-12-21 the reader reported no change from 0, and on 2026-12-22 no spark-labelled play had been decided since 18 November. Plays are waiting. How many, and from which engine, stays in Control Center: it is private and this file is public.
