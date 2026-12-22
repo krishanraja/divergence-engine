@@ -42,7 +42,7 @@ It is for the fleet's own engines and Krish's own sessions, not a buyer. It coun
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-22): Krish approves or declines the newest recovery play for Make Your Mind Up on Control Center's list. Proof: that play is no longer waiting, and an approval shows in the state line above.
+- Next (2026-12-22): Krish approves or declines the newest spark-labelled play on Control Center's list. Proof: that play is no longer waiting, and an approval shows in the state line above.
 - North Star check (2026-12-22): holds.
 - Open, any control-center session: move the pin in control-center `package.json` past 29 November (it is still at `8544b8d`), so `evidenceLabel` reaches every caller on its route. Move the dependency key and imports to `divergence-engine` in the same change. Until then callers build the label themselves, and both label names count. Clears when that change merges.
 - Waiting on Krish: revoke the API key used for the 18 November benchmark run. They said they were doing it; whether it is done is unverified as of 21 December. Clears on their word.
