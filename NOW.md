@@ -26,6 +26,7 @@ It is for the fleet's own engines and Krish's own sessions, not a buyer. It coun
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":3,"current":0,"current_as_of":"2026-11-30","current_source":"Control Center growth_engine_proposals approved by Krish this ISO week whose evidence carries a divergence-engine spark label","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Engine-made ideas Krish approves per week, across the fleet: 0, against 3 this week, on the way to 5 by 28 December 2026. Everything else pauses unless it moves the number.
 
+- Sparks reach Krish and none is being decided: 17 plays with the spark label have waited at the strategy wall since 19 November, so the week still reads 0. The engine is not what is missing. The next approval needs Krish's yes or no on a play. (2026-12-22)
 - **The gap: no approval has shown since the two on 18 November.** Control Center's reader ran on 21 December and found the value and the urgency unchanged. It rewrites the line above only when one of them moves, so the line still carries 30 November. The deadline is Monday 28 December, one week away. The tool is built and hosted; what is missing is a spark in front of Krish that they say yes to. (2026-12-21)
 - **Live since 18 November.** Control Center hosts the engine, and growth-heartside, growth-mindmake, growth-makeyourmindup and content-engine can each call it on demand. The growth engines ask for recovery plays by themselves at U4 and U5.
 - **Where the plays stop: undecided, at the strategy wall.** From 19 November to 21 December, 17 plays with the spark label were filed to Krish's list and all 17 are still pending: none approved, none declined. By week from 16 November: 2, 4, 3, 4, 3, and 1 so far this week. All came from growth-makeyourmindup, which asked again about every second day while an earlier play still waited; the fix for that belongs in that repository. growth-mindmake and growth-heartside made no call in that time. (Control Center's `growth_engine_proposals` and `divergent_runs`, read 2026-12-22)
@@ -34,6 +35,7 @@ It is for the fleet's own engines and Krish's own sessions, not a buyer. It coun
 
 ## What changed recently
 
+- 2026-12-22 Closeout notes fold into this file by themselves (`.github/workflows/closeout-fold.yml`), and the eleven older ones moved to `docs/history/closeout-notes/`. The critical `cross-spawn` advisory is gone from the lockfile.
 - 2026-12-21 Documentation checked against the code and Control Center. This file takes the steward's shape and now carries what the closeout notes said; [docs/history/LOG.md](docs/history/LOG.md) lists them.
 - 2026-12-19 A corrupt memory file used to read as an empty namespace, so every idea scored as new and the next save overwrote the history. Now only a missing file reads as empty, and anything else fails loudly (pull request 16, merged). A host with its own memory store, such as Control Center, is unchanged.
 - 2026-12-03 The mixed-family replay ran for $6.04 under a $10 stop. Cheaper generation lost originality and usefulness for a 27% saving. The mixed-probe run is inconclusive, because the real embedder could not load.
@@ -41,7 +43,7 @@ It is for the fleet's own engines and Krish's own sessions, not a buyer. It coun
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): a control-center session counts, by week since 23 November, the recovery plays the growth engines asked for, filed, held at a wall or had rejected, fixes the first point where they stop, and puts the best play that passes its venture's walls to Krish. Proof before Monday 28 December: the counts in `docs/approvals.md` and one spark-labelled proposal on Krish's list.
+- Next (2026-12-22): Krish approves or declines the newest recovery play for Make Your Mind Up on Control Center's list. Proof: one spark-labelled row in `growth_engine_proposals` is no longer pending, and an approval shows in the state line above.
 - North Star check (2026-12-22): holds.
 - Open, any control-center session: move the pin in control-center `package.json` past 29 November (it is still at `8544b8d`), so `evidenceLabel` reaches every caller on its route. Move the dependency key and imports to `divergence-engine` in the same change. Until then callers build the label themselves, and both label names count. Clears when that change merges.
 - Waiting on Krish: revoke the API key used for the 18 November benchmark run. They said they were doing it; whether it is done is unverified as of 21 December. Clears on their word.
