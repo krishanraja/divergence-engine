@@ -40,7 +40,7 @@ Think of these as a ladder. Start at the bottom. Climb only when the rung below 
 | Move | Calls | Cost | Reach for it when |
 |---|---|---|---|
 | `record_outputs` | 0 | $0 | You shipped something. Tell the engine, so it never hands it back to you. |
-| `score_divergence` | 0 to 1 | $0 with a known consensus | You already have outputs and want to know if they are the default in disguise. |
+| `score_divergence` | 0 to 2 | $0 with a known consensus and no judge | You already have outputs and want to know if they are the default in disguise. |
 | `map_consensus` | 1 | cents | You want to see the default before deciding whether to leave it. |
 | `provoke` | 2 | about $0.15 (measured) | You need a few genuinely fresh options, often and cheaply. |
 | `challenge` | 3 | cents | You have one idea or plan and want it attacked and pushed further out. |
@@ -167,7 +167,7 @@ Growth runners hold no model keys, by design, so the fleet reaches the engine th
 
 Caps per caller per day: one `diverge`, twenty `provoke`, `challenge` or `map`, $5. `score` and `record` are free. Your namespace is your slug or `<slug>:<lane>`. Full contract: Control Center's `docs/app/everywhere/divergent.md`.
 
-**Label what you propose.** A proposal built from a spark carries one `evidence` item, `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That label is how Control Center counts the ideas Krish approves, which is this engine's North Star. Control Center counts both names, `divergence-engine spark` and `divergent-thinker spark` (`DIVERGENT_SPARK_LABEL` in control-center `api/_northStarRefresh.ts`), so a label under either name is counted; the canon keeps `divergent-thinker spark`, so use that. Every spark from this package now carries its label ready made as `evidenceLabel` (in the full and the compact report). A caller on Control Center's route or connector gets it only once Control Center bumps its divergence-engine pin past this change; until then, use `evidenceLabel` when it is present and otherwise build `divergent-thinker spark <id>, run <run>` yourself.
+**Label what you propose.** A proposal built from a spark carries one `evidence` item, `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That label is how Control Center counts the ideas Krish approves, which is this engine's North Star. Control Center counts both names, `divergence-engine spark` and `divergent-thinker spark` (`DIVERGENT_SPARK_LABEL` in control-center `api/_northStarRefresh.ts`), so a label under either name is counted; the canon keeps `divergent-thinker spark`, so use that. Every spark from this package now carries its label ready made as `evidenceLabel` (in the full and the compact report). Control Center's route and connector have carried it since its pin moved on 22 December 2026, so copy it as it is.
 
 ### For Krish himself: the mirror and the sparring partner
 
@@ -217,7 +217,7 @@ The daily caps above cover all his sessions together, and every result is a prop
 
 ## How it stays honest
 
-- **The novelty gate is calibrated on real embeddings, not guessed.** On a held-out set it rejected 15 of 15 reworded consensus answers and passed 15 of 15 genuinely non-obvious ones (`npm run calibrate`).
+- **The novelty gate is calibrated on real embeddings, not guessed.** On the hand-written set its factors were fitted to, it rejects 15 of 15 reworded consensus answers and passes 15 of 15 genuinely non-obvious ones. `npm test` holds that on recorded vectors, and `npm run calibrate` measures it on the live embedder.
 - **A dialectical synthesis that slides back toward the middle is thrown away,** and the original kept. Debate tends to split the difference; this one is not allowed to.
 - **The judge is blind and calibrated against the consensus answers,** which score 1. Two shuffled passes are averaged. Strange but useless scores low on purpose.
 - **Every run has a hard call ceiling,** and every report says what it cost.

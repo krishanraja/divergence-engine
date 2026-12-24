@@ -12,7 +12,7 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): engi
 
 **The outcome is an engine-made idea Krish approves.** A better gate, a cheaper run or a cleaner document counts only when it puts a stronger spark in front of them. Start from the `Next` line in `NOW.md`, and finish it or say what stopped you.
 
-Read `NOW.md` first, then `README.md` and `docs/GUIDE.md`. Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` and a dated North Star check line. Do not edit `NOW.md` for it: when the note reaches main, `.github/workflows/closeout-fold.yml` folds it in and removes it.
+Read `NOW.md` first, then `README.md` and `docs/GUIDE.md`. Before you change a prompt, a lens, the gate, the judge, the memory or the benchmark, read that part's entry in `docs/QUALITY_MANUAL.md`, and write the new reading back into it. Before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` with `Status:`, `Next:` and a dated North Star check line. Do not edit `NOW.md` for it: when the note reaches main, `.github/workflows/closeout-fold.yml` folds it in and removes it.
 
 ## Rules
 
@@ -21,7 +21,7 @@ Read `NOW.md` first, then `README.md` and `docs/GUIDE.md`. Before a session that
 3. **The engine proposes; it never sends, posts or spends on anyone's behalf.** Its output goes into the consuming engine's own approval flow.
 4. **Model calls have a hard ceiling per run** (`maxCalls`). A change that adds calls says what it costs, measured.
 5. **No em dashes, no hype words** in docs or prompts (the generator's own kill list is in `src/prompts.ts`).
-6. **Checks before pushing:** `npm run typecheck`, `npm test`, `npm run build` then `npm run check:dist` (dist/ is committed: Control Center installs a pinned tarball with no build step), and `npm run calibrate` after any change to the gate or the embedder.
+6. **Checks before pushing:** `npm run typecheck`, `npm test`, `npm run build` then `npm run check:dist` (dist/ is committed: Control Center installs a pinned tarball with no build step), and `npm run calibrate` after any change to the gate or the embedder, with `npm run calibrate:record` when the calibration set or the embedder changed.
 
 <!-- krish-canon:start release=v2026.12.12.2 sha=3fc57c3655d4 rendered=2026-12-15 -->
 ## Krish canon

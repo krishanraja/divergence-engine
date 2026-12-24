@@ -18,9 +18,11 @@ It also works as a mirror: send it any engine's output and it tells you whether 
 **Start here:**
 - [docs/WHEN-TO-USE.md](docs/WHEN-TO-USE.md): for any session in any repository. The five signals to reach for it, the five stops, which move, how to call it from where you are, and the fleet repository by repository.
 - [docs/GUIDE.md](docs/GUIDE.md): the consulting guide. The six moves in depth, the twelve lenses, conventions, and a block to paste into your AGENTS.md.
-- [docs/integration-plan.md](docs/integration-plan.md): the 18 November plan, kept for its reasoning and the benchmark verdict.
-- [docs/ROADMAP.md](docs/ROADMAP.md): the phases to done, all merged and live. [docs/DECISIONS.md](docs/DECISIONS.md): the decisions made so far and the lessons behind them.
+- [docs/QUALITY_MANUAL.md](docs/QUALITY_MANUAL.md): read it before changing a prompt, a lens, the gate, the judge or the benchmark. What good means for each part, what checks it, and the last result.
+- [docs/DECISIONS.md](docs/DECISIONS.md): the decisions made so far and the lessons behind them.
 - The rest of this page: how it works and how it was verified.
+
+Records, true on their dates: the [benchmark result](docs/integration-plan.md#benchmark-result) and the [3 December comparison](docs/benchmarks/2026-12-03-mixed-comparison.md), the first two ideas approved and the weekly readings ([docs/approvals.md](docs/approvals.md)), and the [history log](docs/history/LOG.md).
 
 ## Why this exists
 
@@ -62,7 +64,9 @@ The factors are measured, not guessed. `npm run calibrate` runs three problems w
 | balanced | 15/15 | 15/15 | 0/30 |
 | wild | 15/15 | 12/15 | 0/30 |
 
-The first factor I tried (1.0) rejected half of the good ideas. The measurement is what fixed it. Caveat: 30 hand-written ideas from one author is a small set. Extend `bench/calibrate.mts` with real outputs from your engines before trusting the factors on a new domain.
+The first factor I tried (1.0) rejected half of the good ideas. The measurement is what fixed it. Caveat: 30 hand-written ideas from one author is a small set. Extend `CALIBRATION_CASES` in `src/calibration.ts` with real outputs from your engines before trusting the factors on a new domain.
+
+The margin is thin. The quantized local model gives a text a slightly different vector in a different batch, by up to 0.017 in distance. Embedded as a run embeds them, the 60 texts still give the table above: rewordings reach 0.797 spreads against a balanced factor of 0.8, and new ideas start at 0.817 (24 December 2026). `npm test` holds those readings on the recorded vectors, so a change to the gate that loses one fails.
 
 The lexical fallback embedder (used only if the local model cannot load) catches about half of paraphrased rewordings, and the engine warns when it falls back.
 
@@ -132,7 +136,7 @@ const engine = await createEngine();
 const report = await engine.run({ problem, namespace: "content-engine", target: "writing", count: 5 });
 ```
 
-The package was called `divergent-thinker` until 2026-11-24. A host that installs it under the dependency key `divergent-thinker` (Control Center pins a tarball that way) keeps importing `divergent-thinker` and `divergent-thinker/core` unchanged, because npm installs a tarball or git dependency under its dependency key. Move the key and the imports to `divergence-engine` together, whenever the pin is next bumped. The `divergent` and `divergent-mcp` commands stay beside `divergence-engine` and `divergence-engine-mcp`.
+The package was called `divergent-thinker` until 2026-11-24. A host that still installs it under the dependency key `divergent-thinker` keeps importing `divergent-thinker` and `divergent-thinker/core` unchanged, because npm installs a tarball or git dependency under its dependency key. Control Center moved its key and imports to `divergence-engine` with its pin on 22 December 2026. The `divergent` and `divergent-mcp` commands stay beside `divergence-engine` and `divergence-engine-mcp`.
 
 ## Configuration
 
@@ -148,14 +152,14 @@ The package was called `divergent-thinker` until 2026-11-24. A host that install
 
 Run options (MCP, HTTP, library): `count`, `temperament` (`grounded` / `balanced` / `wild`), `target` (`generic`, `code`, `writing`, `research`, `strategy`, `design`, `video`, `product`), `cliches`, `bannedWords`, `lenses`, `namespace`, `maxCalls` (hard ceiling, default 40), `seed`, `dialecticRounds`, `judgePasses`, `crossPollinate`, `remember`.
 
-**Cost.** `provoke` measured at about $0.15 and 85 seconds on Opus 5.5 (18 November 2026). A default `diverge` measured at 23 to 29 calls, $0.91 to $1.37 and about 10 minutes. The call ceiling is enforced before every call, and every report includes `usage` with token counts and estimated cost. A cheaper judge is one variable away: `DIVERGENT_MODEL_JUDGE=claude-sonnet-5-5`.
+**Cost.** `provoke` measured at about $0.15 and 85 seconds on Opus 5.5 (18 November 2026). A default `diverge` measured at 23 to 29 calls, $0.91 to $1.37. The two recorded runs in [docs/runs](docs/runs) took 252 and 260 seconds. The call ceiling is enforced before every call, and every report includes `usage` with token counts and estimated cost. A cheaper judge is one variable away: `DIVERGENT_MODEL_JUDGE=claude-sonnet-5-5`.
 
 ## Verification status
 
 | Check | Status |
 |---|---|
 | Typecheck and build | Pass |
-| 37 unit and pipeline tests with a scripted model (gate, regression guard, budget ceiling, usefulness floor, namespace memory, record, provoke, score, challenge, bandit, MMR, the spark evidence label) | Pass |
+| Unit and pipeline tests with a scripted model (`npm test`: gate, gate calibration on recorded vectors, regression guard, budget ceiling, usefulness floor, namespace memory, record, provoke, score, challenge, bandit, MMR, the spark evidence label, the benchmark's pass rule) | Pass |
 | Live end-to-end run against the Claude API (`provoke`, 18 November 2026) | Pass: 12 generated, 1 rejected as a rewording, 4 selected, $0.15 |
 | Gate calibration with the real embedder (`npm run calibrate`) | Pass, table above |
 | MCP server over stdio: tool listing, zero-call scoring, clean error without a key | Pass |
@@ -171,5 +175,6 @@ The pass signal was set before the run: beat the strong arm on mean divergence s
 ```bash
 npm test            # scripted model, no spend
 npm run calibrate   # real embedder, no spend
+npm run calibrate:record   # record its vectors for npm test, no spend
 npm run bench       # live, spends tokens: naive vs prompt-matched single call vs engine
 ```
