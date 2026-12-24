@@ -34,6 +34,10 @@ jobs:
         with:
           node-version: '20'
           cache: npm
+      - name: Quality manual check
+        run: node scripts/check-quality-manual.mjs
+      - name: Quality manual check, self-test
+        run: node scripts/check-quality-manual.mjs --self-test
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
