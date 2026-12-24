@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { DivergentEngine } from "../src/engine.js";
 import { compactReport } from "../src/views.js";
 import { CachedEmbedder, LexicalEmbedder } from "../src/embed/embedder.js";
-import { OBVIOUS, scriptedProvider, tempHome } from "./fixtures.js";
+import { OBVIOUS, resetWords, scriptedProvider, tempHome } from "./fixtures.js";
 
 const embedder = () => new CachedEmbedder(new LexicalEmbedder());
 
@@ -35,6 +35,20 @@ test("regression guard discards mutations that slide back to the consensus", asy
   assert.ok(mutations.length > 0);
   for (const m of mutations) assert.ok(m.status.startsWith("rejected"), `regressed mutation survived with status ${m.status}`);
   assert.ok(report.sparks.every((s) => s.kind !== "mutation"));
+});
+
+test("a rewrite that passes the gate but moves toward the consensus is dropped, and the original kept", async () => {
+  resetWords();
+  const engine = new DivergentEngine({ provider: scriptedProvider({ drift: true }), embedder: embedder(), archiveRoot: await tempHome() });
+  const report = await engine.run({ problem: "bakery", count: 3, seed: 3, crossPollinate: false });
+  const rewrites = report.graph.filter((n) => n.kind === "mutation");
+  assert.ok(rewrites.length > 0);
+  for (const m of rewrites) {
+    const original = report.graph.find((n) => n.id === m.parents[0])!;
+    assert.ok(m.metrics!.wellDistance > report.calibration.gravityThreshold, "the gate alone would let it through");
+    assert.equal(m.status, "rejected_regression");
+    assert.ok(["accepted", "selected"].includes(original.status), `the original was ${original.status}`);
+  }
 });
 
 test("hard call budget is never exceeded", async () => {
@@ -122,16 +136,16 @@ test("challenge attacks, mutates and reports regression", async () => {
 });
 
 test("same seed and same model replies give the same portfolio", async () => {
-  const runOnce = async () => {
-    const { scriptedProvider: sp } = await import("./fixtures.js");
-    const engine = new DivergentEngine({ provider: sp(), embedder: embedder(), archiveRoot: await tempHome() });
-    const r = await engine.run({ problem: "bakery", seed: 42, count: 3, remember: false });
-    return r.sparks.map((s) => s.lens);
+  const runOnce = async (seed: number) => {
+    resetWords();
+    const engine = new DivergentEngine({ provider: scriptedProvider(), embedder: embedder(), archiveRoot: await tempHome() });
+    const r = await engine.run({ problem: "bakery", seed, count: 3, remember: false });
+    return { sparks: r.sparks, graph: r.graph };
   };
-  // Lens choice and ordering derive from the seed only.
-  const a = await runOnce();
-  const b = await runOnce();
-  assert.equal(a.length, b.length);
+  const first = await runOnce(42);
+  assert.equal(first.sparks.length, 3);
+  assert.deepEqual(await runOnce(42), first);
+  assert.notDeepEqual(await runOnce(43), first, "the seed is what decides");
 });
 
 test("record seeds namespace memory, and score flags repeats and banned words with zero calls", async () => {

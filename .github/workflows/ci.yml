@@ -5,8 +5,9 @@ name: CI
 # Center installs a pinned tarball with no build step). The internal auditor's
 # central merger merges a green pull request here (Ruling, Krish, 2026-11-24:
 # all repos auto merge, the auditor merges centrally); it never merges one with
-# no checks, so this is what lets it. `npm run calibrate` stays a local step
-# after any change to the gate or the embedder.
+# no checks, so this is what lets it. `npm test` runs the novelty gate on the
+# local embedder's recorded vectors. `npm run calibrate`, on the live embedder,
+# stays a local step after any change to the gate or the embedder.
 
 on:
   pull_request:
@@ -33,6 +34,10 @@ jobs:
         with:
           node-version: '20'
           cache: npm
+      - name: Quality manual check
+        run: node scripts/check-quality-manual.mjs
+      - name: Quality manual check, self-test
+        run: node scripts/check-quality-manual.mjs --self-test
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

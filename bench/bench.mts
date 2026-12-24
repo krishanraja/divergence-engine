@@ -12,9 +12,7 @@
  * prompt proves nothing. All arms are scored by one yardstick: the same consensus,
  * embedder and blind judge, with every arm's ideas pooled and shuffled.
  *
- * Pass signal (set before running): the engine beats the STRONG arm on mean divergence
- * score AND share of ideas outside the consensus, on a majority of problems, without its
- * mean judged usefulness falling more than 0.5 below the strong arm's.
+ * The pass rule is in bench/verdict.mts, where a test holds it to the saved runs.
  *
  * Spends real tokens. Defaults to 3 problems, about 3 x (40 + 3) calls.
  *   ANTHROPIC_API_KEY=... npm run bench -- --problems 3 --max-calls 40
@@ -36,9 +34,11 @@ import { AnthropicProvider, PRICES } from "../src/llm/anthropic.js";
 import { RoleRouterProvider, FLEET_PREFIX } from "../src/llm/fleet.js";
 import { DollarBudget, DollarBudgetProvider, DollarBudgetExceededError, type StructuredRequest } from "../src/llm/provider.js";
 import { createEmbedder } from "../src/embed/local.js";
+import { gateFactorsFor } from "../src/stages/gate.js";
 import { mean } from "../src/util.js";
 import { LENSES } from "../src/lenses.js";
 import { IdeasSchema, divergePrompt } from "../src/prompts.js";
+import { benchVerdict, type BenchRow } from "./verdict.mjs";
 
 const PROBLEMS = [
   "How can an independent bakery compete with supermarkets?",
@@ -74,13 +74,18 @@ const provider = new DollarBudgetProvider(rosters.length ? new RoleRouterProvide
 const control = new DollarBudgetProvider(claude, budget, worst);
 const rosterNote = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith("DIVERGENT_MODEL")));
 const embedder = await createEmbedder(undefined, (m) => console.error(`warning: ${m}`));
+// Stop before the first paid call: distances from an embedder the gate was never measured on cannot pass.
+if (!gateFactorsFor(embedder.id).calibrated) {
+  console.error(`not started, nothing spent: the gate has not been measured on ${embedder.id}, so the result could only be INCONCLUSIVE`);
+  process.exit(2);
+}
 const engine = new DivergentEngine({ provider, embedder, archiveRoot: path.join(tmpdir(), `divergent-bench-${Date.now()}`) });
 
 // The engine's judge also scores here, so the judge cannot favour its own pipeline's
 // phrasing: every arm is stripped to title + mechanism before scoring.
 const BaselineSchema = z.object({ ideas: z.array(z.object({ title: z.string(), mechanism: z.string() })) });
 
-const rows = [];
+const rows: BenchRow[] = [];
 let stopped: string | null = null;
 for (const problem of PROBLEMS.slice(0, Number(values.problems))) {
   console.error(`\n> ${problem}`);
@@ -129,8 +134,10 @@ for (const problem of PROBLEMS.slice(0, Number(values.problems))) {
     problem, naive: arm("naive"), strong: arm("strong"), engine: arm("engine"),
     engineCostUsd: report.usage.estimatedCostUsd, engineCalls: report.usage.calls,
     problemCostUsd: Math.round((budget.spentUsd - spentBefore) * 10000) / 10000,
+    // Kept so that a person can mark the same ideas later. The runs before 24 December 2026 saved only the means.
+    ideas: scored.results.map((x, i) => ({ arm: both[i]!.arm, title: both[i]!.title, mechanism: both[i]!.mechanism, status: x.status, score: x.score, remoteness: x.metrics.remoteness, judge: x.judge })),
   };
-  console.error(JSON.stringify(row, null, 2));
+  console.error(JSON.stringify({ ...row, ideas: `${row.ideas.length} saved` }, null, 2));
   rows.push(row);
   } catch (e) {
     if (!(e instanceof DollarBudgetExceededError)) throw e;
@@ -140,13 +147,8 @@ for (const problem of PROBLEMS.slice(0, Number(values.problems))) {
   }
 }
 
-const wins = rows.filter(
-  (r) =>
-    r.engine.meanScore > r.strong.meanScore &&
-    r.engine.outsideConsensus >= r.strong.outsideConsensus &&
-    r.strong.meanUsefulness - r.engine.meanUsefulness <= 0.5,
-).length;
-const verdict = stopped ? "STOPPED" : wins > rows.length / 2 ? "PASS" : "FAIL";
+const { verdict, wins, oneAnswer } = benchVerdict(rows, { embedder: embedder.id, stopped });
 const totals = { costUsd: Math.round(budget.spentUsd * 10000) / 10000, calls: budget.calls, maxUsd: budget.limitUsd };
-console.log(`\n${verdict}: engine beat the prompt-matched single call on ${wins}/${rows.length} problems ($${totals.costUsd}, ${totals.calls} calls)`);
-await writeFile(values.out!, JSON.stringify({ label: values.label, verdict, wins, stopped, control: CONTROL, rosters: rosterNote, totals, rows }, null, 2));
+console.log(`\n${verdict}: engine beat the prompt-matched single call on ${wins}/${rows.length} problems ($${totals.costUsd}, ${totals.calls} calls, distance by ${embedder.id})`);
+if (oneAnswer.length) console.log(`the same for every arm on every problem, so it tells them apart in no way: ${oneAnswer.join(", ")}`);
+await writeFile(values.out!, JSON.stringify({ label: values.label, verdict, wins, oneAnswer, stopped, embedder: embedder.id, control: CONTROL, rosters: rosterNote, totals, rows }, null, 2));

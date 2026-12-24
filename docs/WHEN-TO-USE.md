@@ -58,7 +58,7 @@ Shipped something? -> record it (free).
 | `map` | what most people and models would say, and the assumptions they share | 1 | cents | about 20 s |
 | `provoke` | a few fresh ideas outside the consensus, different from each other | 2 | about $0.15 (measured) | about 90 s |
 | `challenge` | the conventional twin of your idea, its fatal flaw, a rival idea, a stronger mutation | 3 | cents | about 60 s |
-| `diverge` | the full run: scored sparks with lineage, the twin each beats, the flaw each survived, a ready-to-run prompt | about 25 | $0.91 to $1.37 (measured) | about 4 min through Control Center, which stops new work at 240 s; about 10 min run locally |
+| `diverge` | the full run: scored sparks with lineage, the twin each beats, the flaw each survived, a ready-to-run prompt | about 25 | $0.91 to $1.37 (measured) | about 4 min; Control Center stops new work at 240 s |
 
 ---
 
@@ -93,7 +93,7 @@ Shipped something? -> record it (free).
 | hunter | catch boilerplate cover-letter hooks | `score` | `hunter` | optional; its generation is anchored to evidence on purpose |
 | higgsfield work | concept stage of a thumbnail or faceless video, before any generation spend | `provoke` with `target: design` or `video` | the venture's slug | from a session, through the connector |
 | humour-engine | downstream partner: divergence-engine makes comic variants, humour-engine checks they land | none inside it | none | never its judge |
-| taste-engine (formerly inspirationhouse) | supplies the rejection floor and cues that become other namespaces' `cliches` and `bannedWords` | none | none | supplier |
+| taste-engine (formerly inspirationhouse) | could supply the rejection floor and cues as other namespaces' `cliches` and `bannedWords` | none | none | not wired yet (taste-engine's README, 24 December 2026) |
 | content-watcher, krish-clone | none: model-free or no creative step | none | none | no |
 
 ---
@@ -113,7 +113,7 @@ The engine is only as good as the problem you hand it.
 
 1. **Check every spark against your own walls before Krish sees it.** The engine scores originality and usefulness, not policy. Its first live runs proposed one play that used strangers' photos without consent and one that would have sold AI-made work into communities that ban it. Both read well.
 2. **Reduce to one.** Propose the best spark that passes; keep the others in your notes.
-3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star. Each spark from this package carries this label ready made as `evidenceLabel`; on Control Center's route it arrives only once Control Center bumps its divergence-engine pin past this change, so copy `evidenceLabel` when it is present and otherwise build the label yourself.
+3. **Label it.** A proposal built from a spark carries one evidence item: `{ "label": "divergent-thinker spark <id>, run <run>", "url": null }`. That is how Control Center counts Krish's approvals, which is this engine's North Star. Each spark carries this label ready made as `evidenceLabel`, on Control Center's route too since its pin moved on 22 December 2026. Copy it.
 4. **Keep the conventional twin in view while you build.** If the work drifts toward it, you are rebuilding the default.
 5. **Record what ships.**
 

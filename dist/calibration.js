@@ -89,13 +89,13 @@ export const CALIBRATION_CASES = [
         ],
     },
 ];
-/** Measure an embedder against the calibration set. Zero model calls; one embedding batch per case. */
-export async function runCalibration(embedder, factors) {
+/** Measure an embedder against the calibration set. Zero model calls; three embedding batches per case. */
+export async function runCalibration(embedder, factors, cases = CALIBRATION_CASES) {
     let maxRw = 0;
     let minNv = Infinity;
     const temps = ["grounded", "balanced", "wild"];
     const by = Object.fromEntries(temps.map((t) => [t, { rewordsRejected: 0, novelAccepted: 0, total: 0, falseDuplicates: 0, pairs: 0 }]));
-    for (const c of CALIBRATION_CASES) {
+    for (const c of cases) {
         const wells = await embedder.embed(c.obvious);
         const rw = await embedder.embed(c.reworded);
         const nv = await embedder.embed(c.novel);

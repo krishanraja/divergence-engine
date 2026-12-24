@@ -11,6 +11,7 @@
     "cli": "node dist/cli.js",
     "bench": "node --import tsx bench/bench.mts",
     "calibrate": "node --import tsx bench/calibrate.mts",
+    "calibrate:record": "node --import tsx bench/record-calibration.mts",
     "check:dist": "node scripts/check-dist.mjs"
   },
   "repository": {
