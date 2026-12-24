@@ -26,6 +26,11 @@ function words(n: number): string[] {
   return out;
 }
 
+/** Start the vocabulary again, so that two runs can be given word for word the same replies. */
+export function resetWords() {
+  wordCursor = 0;
+}
+
 /** An idea with vocabulary no other idea shares. */
 export function freshIdea(label = "idea") {
   const w = words(6);

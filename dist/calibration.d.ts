@@ -35,5 +35,5 @@ export interface CalibrationResult {
         pairs: number;
     }>;
 }
-/** Measure an embedder against the calibration set. Zero model calls; one embedding batch per case. */
-export declare function runCalibration(embedder: Embedder, factors?: Partial<Record<Temperament, number>>): Promise<CalibrationResult>;
+/** Measure an embedder against the calibration set. Zero model calls; three embedding batches per case. */
+export declare function runCalibration(embedder: Embedder, factors?: Partial<Record<Temperament, number>>, cases?: CalibrationCase[]): Promise<CalibrationResult>;

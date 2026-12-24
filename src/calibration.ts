@@ -123,13 +123,17 @@ export interface CalibrationResult {
   byTemperament: Record<Temperament, { rewordsRejected: number; novelAccepted: number; total: number; falseDuplicates: number; pairs: number }>;
 }
 
-/** Measure an embedder against the calibration set. Zero model calls; one embedding batch per case. */
-export async function runCalibration(embedder: Embedder, factors?: Partial<Record<Temperament, number>>): Promise<CalibrationResult> {
+/** Measure an embedder against the calibration set. Zero model calls; three embedding batches per case. */
+export async function runCalibration(
+  embedder: Embedder,
+  factors?: Partial<Record<Temperament, number>>,
+  cases: CalibrationCase[] = CALIBRATION_CASES,
+): Promise<CalibrationResult> {
   let maxRw = 0;
   let minNv = Infinity;
   const temps: Temperament[] = ["grounded", "balanced", "wild"];
   const by = Object.fromEntries(temps.map((t) => [t, { rewordsRejected: 0, novelAccepted: 0, total: 0, falseDuplicates: 0, pairs: 0 }])) as CalibrationResult["byTemperament"];
-  for (const c of CALIBRATION_CASES) {
+  for (const c of cases) {
     const wells = await embedder.embed(c.obvious);
     const rw = await embedder.embed(c.reworded);
     const nv = await embedder.embed(c.novel);
