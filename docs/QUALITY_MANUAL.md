@@ -33,16 +33,16 @@ This repository is public. How many ideas are waiting, and whose they are, stays
 - **Bar.** Every reworded consensus answer is rejected and every new idea passes, at the balanced setting. The build set this on 18 November, on 15 hand-written lines of each kind.
 - **Good.** "Give regular customers a rewards card" is rejected, and "Rent the ovens overnight to ceramic artists" passes. Both are in `src/calibration.ts`.
 - **Bad.** 18 November: the first factor tried, 1.0, rejected half of the good ideas ([README](../README.md#the-novelty-gate-and-how-it-was-calibrated)).
-- **Check.** Blocks the merge: `npm test` runs `test/calibration.test.ts`, on the local embedder's recorded vectors and on the word-matching fallback. It misses the hosted embedder and any real output. Run by hand: `npm run calibrate`, on the live embedder, free after one download.
+- **Check.** Blocks the merge: `npm test` runs `test/calibration.test.ts`, on the local embedder's recorded vectors and on the word-matching fallback. It also fails if the default local embedder is swapped for one nobody has measured. It misses the hosted embedder and any real output. Run by hand: `npm run calibrate`, on the live embedder, free after one download.
 - **Judge.** None independent. One author wrote both sides of the set and the factors were fitted to it.
-- **Last result.** 24 December, embedded as a run embeds them: 15 of 15 and 15 of 15. The margin is thin. Rewordings reach 0.797 spreads, the factor is 0.8, new ideas start at 0.817. The same text embedded in a different batch moves by up to 0.017 in distance, and in two other batchings one idea crossed the line.
-- **Raise it.** Add real rejected and approved ideas to `CALIBRATION_CASES`, run `npm run calibrate:record`, and refit. Then widen the margin: embedding every text alone would take out the batch effect, and the factors must be measured again with it.
+- **Last result.** 24 December, embedded as a run embeds them: 15 of 15 and 15 of 15. The margin is thin. Rewordings reach 0.797 spreads, the factor is 0.8, new ideas start at 0.817. The same text embedded in a different batch moves by nearly 0.02 in distance, and in two other batchings one idea landed on the wrong side.
+- **Raise it.** Add real rejected and approved ideas to `CALIBRATION_CASES`, run `npm run calibrate:record`, and refit. Embedding every text alone would take out the batch effect. It would not widen the gap: rewordings then reach 0.773 and new ideas start at 0.793, so the factor has to move with it.
 - **Stop when.** 50 real lines of each kind separate with a gap wider than the batch effect.
 
 ### The judge and the score
 
 - **Bar.** Its usefulness and originality agree with Krish's yes or no at least 8 times in 10. The bar is a proposal.
-- **Good.** On 3 December it scored the cheaper generators' ideas below the single prompt's on all three problems, and that kept them out ([comparison](benchmarks/2026-12-03-mixed-comparison.md)).
+- **Good.** On 3 December it gave the cheaper generators' ideas less for originality than the single prompt's on all three problems, and that kept them out ([comparison](benchmarks/2026-12-03-mixed-comparison.md)).
 - **Bad.** The usefulness floor rejected nothing in either saved run of 18 November, so it let through the idea that broke a venture's rules. Specificity was 5 for five of the six ideas returned.
 - **Check.** Blocks the merge: `npm test` holds the arithmetic in `test/units.test.ts` and the floor in `test/engine.test.ts`. Both feed it made-up scores, so neither tests the judge. If a judge call fails, the run carries on, ranks by distance alone and says so only as a count of warnings.
 - **Judge.** Weak: it comes from the same model family that wrote the ideas. It is not told who wrote what. In a full run it reads them twice, shuffled.
@@ -55,7 +55,7 @@ This repository is public. How many ideas are waiting, and whose they are, stays
 - **Bar.** The attack names a real conventional twin and a flaw that matters. The rewrite answers the flaw without moving toward the consensus.
 - **Good.** The dated miss report is a rewrite. The attack called its first version a stale email with a confession on top ([run](runs/2026-11-18-mindmake-u5-plays.md)).
 - **Bad.** 18 November: four rewrites in the Heartside run slid back toward the consensus. The guard threw them away and kept the originals.
-- **Check.** Blocks the merge: `npm test` holds that guard in `test/engine.test.ts`. In `challenge` the slide is only reported, as `regressed`. Nothing checks that the twin or the flaw is right.
+- **Check.** Blocks the merge: `npm test` holds that guard in `test/engine.test.ts`, with a rewrite that passes the gate and still sits nearer the consensus than its original. In `challenge` the slide is only reported, as `regressed`. Nothing checks that the twin or the flaw is right.
 - **Judge.** Krish, through the finished spark. Nobody marks the attack by itself.
 - **Last result.** Never measured apart from the rest. The benchmark ran the whole pipeline, so it cannot say whether this stage earns its calls: up to 12 of the 23 to 29 in a run.
 - **Raise it.** Run the benchmark once with `dialecticRounds` at 0 beside the full run. Cut the stage if the score holds.
@@ -98,7 +98,7 @@ This repository is public. How many ideas are waiting, and whose they are, stays
 
 - **Bar.** A draft that is the obvious answer, a repeat or on the kill list is flagged, with the reason, and a fresh one is not. With a known consensus it costs nothing.
 - **Good.** The internal auditor scored its repeated finding on 29 November and got an answer with no model call to pay for ([when to use it](WHEN-TO-USE.md)).
-- **Bad.** 18 November: two callers sent names and working words as `bannedWords`. Almost every idea would have been rejected (72804b6).
+- **Bad.** 18 November: two callers' first drafts sent a name or everyday words as `bannedWords`. Almost every idea would have been rejected. Review caught both before they ran (72804b6).
 - **Check.** Blocks the merge: `npm test` holds the flags for a copy, a repeat and a banned word in `test/engine.test.ts`. It does not hold a caller's own list to puffery.
 - **Judge.** The caller, reading what was flagged.
 - **Last result.** "Outside the consensus" was 100% for every arm on every problem in all three benchmark runs, the plain prompt's ideas included. There it told nothing apart. It catches rewording, so do not read a pass as original.
@@ -171,11 +171,12 @@ This repository is public. How many ideas are waiting, and whose they are, stays
 |---|---|---|
 | 18 November | A spark with no reason it was not obvious | `test/engine.test.ts`, the four parts |
 | 18 November | Two ideas that broke a venture's own rules | No check yet here. Each caller checks its own rules |
-| 18 November | Working words sent as `bannedWords` | No check yet here. The guide says what to send |
+| 18 November | Everyday words sent as `bannedWords`, in two drafts | No check yet here. The guide says what to send |
 | 3 December | A benchmark pass measured on word matching | `test/bench-verdict.test.ts`, and the benchmark refuses to start |
 | 3 December | A benchmark whose mixed models were barely called | No check yet. Read the model counts by hand |
 | 19 December | A corrupt memory read as empty | `test/units.test.ts` |
 | 24 December | The calibration test passed whatever the gate did | `test/calibration.test.ts` |
+| 24 December | The guard against a rewrite sliding to the consensus could be switched off with every test passing | `test/engine.test.ts` |
 | 24 December | "Same seed, same portfolio" compared two lengths | `test/engine.test.ts`, the whole report |
 | 24 December | Paid benchmark runs kept the averages and lost the ideas | `bench/bench.mts` saves them. No test runs it |
 

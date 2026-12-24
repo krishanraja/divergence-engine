@@ -40,7 +40,7 @@ Think of these as a ladder. Start at the bottom. Climb only when the rung below 
 | Move | Calls | Cost | Reach for it when |
 |---|---|---|---|
 | `record_outputs` | 0 | $0 | You shipped something. Tell the engine, so it never hands it back to you. |
-| `score_divergence` | 0 to 2 | $0 with a known consensus and no judge | You already have outputs and want to know if they are the default in disguise. |
+| `score_divergence` | 0 to 4 | $0 with a known consensus and no judge | You already have outputs and want to know if they are the default in disguise. |
 | `map_consensus` | 1 | cents | You want to see the default before deciding whether to leave it. |
 | `provoke` | 2 | about $0.15 (measured) | You need a few genuinely fresh options, often and cheaply. |
 | `challenge` | 3 | cents | You have one idea or plan and want it attacked and pushed further out. |

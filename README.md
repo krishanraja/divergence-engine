@@ -66,7 +66,7 @@ The factors are measured, not guessed. `npm run calibrate` runs three problems w
 
 The first factor I tried (1.0) rejected half of the good ideas. The measurement is what fixed it. Caveat: 30 hand-written ideas from one author is a small set. Extend `CALIBRATION_CASES` in `src/calibration.ts` with real outputs from your engines before trusting the factors on a new domain.
 
-The margin is thin. The quantized local model gives a text a slightly different vector in a different batch, by up to 0.017 in distance. Embedded as a run embeds them, the 60 texts still give the table above: rewordings reach 0.797 spreads against a balanced factor of 0.8, and new ideas start at 0.817 (24 December 2026). `npm test` holds those readings on the recorded vectors, so a change to the gate that loses one fails.
+The margin is thin. The quantized local model gives a text a slightly different vector in a different batch, by nearly 0.02 in distance. Embedded as a run embeds them, the 60 texts still give the table above: rewordings reach 0.797 spreads against a balanced factor of 0.8, and new ideas start at 0.817 (24 December 2026). `npm test` holds those readings on the recorded vectors, so a change to the gate that loses one fails.
 
 The lexical fallback embedder (used only if the local model cannot load) catches about half of paraphrased rewordings, and the engine warns when it falls back.
 
@@ -104,7 +104,7 @@ claude mcp add divergent -e ANTHROPIC_API_KEY=... -- node /absolute/path/to/dive
 | `diverge` | 23 to 29 (measured, about $1) | Full run. Before committing to an approach. |
 | `provoke` | 2 | Cheap, frequent inspiration. About $0.15 a run, measured. |
 | `map_consensus` | 1 | See the default before deciding whether to diverge. |
-| `score_divergence` | 0 to 2 | Measure any engine's outputs. Zero calls when you pass `obvious`. |
+| `score_divergence` | 0 to 4 | Measure any engine's outputs. Zero calls when you pass `obvious` and ask for no judge. |
 | `challenge` | 3 | Attack an existing idea or plan and return a stronger, further-out mutation. |
 | `record_outputs` | 0 | Tell the engine what you shipped, so it never hands it back. |
 | `list_lenses` | 0 | The twelve lenses. |
