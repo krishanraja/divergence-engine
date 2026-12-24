@@ -42,6 +42,17 @@ export function freshIdea(label = "idea") {
   };
 }
 
+/** An idea that passes the gate but shares a few words with a consensus answer. */
+export function driftIdea() {
+  const w = words(4);
+  return {
+    title: `Bread ${w[0]} ${w[1]}`,
+    mechanism: `A ${w[2]} where the ${w[3]} meets the baking.`,
+    whyNonObvious: `Nobody links ${w[0]} to ${w[2]}.`,
+    firstStep: `Prototype the ${w[3]} step this week.`,
+  };
+}
+
 /** An idea that is just a consensus answer reworded. */
 export function copyIdea(i: number) {
   const o = OBVIOUS[i % OBVIOUS.length]!;
@@ -53,6 +64,8 @@ export interface ScriptOptions {
   copyEvery?: number;
   /** Make every mutation regress to a consensus answer. */
   regress?: boolean;
+  /** Make every mutation pass the gate while moving closer to the consensus than its thesis. */
+  drift?: boolean;
   usefulness?: number;
 }
 
@@ -73,7 +86,7 @@ export function scriptedProvider(o: ScriptOptions = {}) {
       return { ideas: Array.from({ length: count }, (_, i) => (i % 4 === 3 ? copyIdea(i) : freshIdea("provoke"))) };
     },
     adversary: () => ({ conventionalTwin: "a subscription box", fatalFlaw: "customers will not change habits", counterIdea: freshIdea("counter") }),
-    synthesize: () => ({ idea: o.regress ? copyIdea(0) : freshIdea("mutation"), rationale: "kept the strange core" }),
+    synthesize: () => ({ idea: o.regress ? copyIdea(0) : o.drift ? driftIdea() : freshIdea("mutation"), rationale: "kept the strange core" }),
     judge: (req) => {
       const ids = [...req.user.matchAll(/^\[([^\]]+)\]/gm)].map((m) => m[1]!);
       return { scores: ids.map((id) => ({ id, originality: 4, usefulness: o.usefulness ?? 4, specificity: 4, rationale: "ok" })) };

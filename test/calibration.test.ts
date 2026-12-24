@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { CALIBRATION_CASES, runCalibration, type CalibrationCase, type CalibrationResult } from "../src/calibration.js";
 import { LexicalEmbedder, type Embedder } from "../src/embed/embedder.js";
+import { LocalEmbedder } from "../src/embed/local.js";
 import type { Temperament } from "../src/types.js";
 
 /**
@@ -42,6 +43,7 @@ function holds(r: CalibrationResult, floors: Floors, total: number) {
 }
 
 test("the gate tells a reworded consensus answer from a new idea, on the local embedder's recorded vectors", async (t) => {
+  assert.equal(new LocalEmbedder().id, recorded.embedder, "the local embedder changed: run npm run calibrate, set its factors in src/stages/gate.ts, then npm run calibrate:record");
   const r = await runCalibration(embedder, undefined, recorded.cases);
   holds(r, {
     grounded: { rewordsRejected: 14, novelAccepted: 15 },

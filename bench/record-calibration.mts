@@ -16,7 +16,7 @@ const keep = (text: string, v: number[]) => {
   vectors[text] = Buffer.from(Int16Array.from(v, (x) => Math.round(x * 32767)).buffer).toString("base64");
 };
 // Embedded as a run embeds them: the consensus in one batch, each idea alone. The quantized
-// model gives a text a slightly different vector in a different batch, by up to 0.017 in
+// model gives a text a slightly different vector in a different batch, by nearly 0.02 in
 // distance on 24 December 2026, which is enough to move an idea at the edge of the gate.
 for (const c of CALIBRATION_CASES) {
   (await embedder.embed(c.obvious)).forEach((v, i) => keep(c.obvious[i]!, v));

@@ -37,6 +37,20 @@ test("regression guard discards mutations that slide back to the consensus", asy
   assert.ok(report.sparks.every((s) => s.kind !== "mutation"));
 });
 
+test("a rewrite that passes the gate but moves toward the consensus is dropped, and the original kept", async () => {
+  resetWords();
+  const engine = new DivergentEngine({ provider: scriptedProvider({ drift: true }), embedder: embedder(), archiveRoot: await tempHome() });
+  const report = await engine.run({ problem: "bakery", count: 3, seed: 3, crossPollinate: false });
+  const rewrites = report.graph.filter((n) => n.kind === "mutation");
+  assert.ok(rewrites.length > 0);
+  for (const m of rewrites) {
+    const original = report.graph.find((n) => n.id === m.parents[0])!;
+    assert.ok(m.metrics!.wellDistance > report.calibration.gravityThreshold, "the gate alone would let it through");
+    assert.equal(m.status, "rejected_regression");
+    assert.ok(["accepted", "selected"].includes(original.status), `the original was ${original.status}`);
+  }
+});
+
 test("hard call budget is never exceeded", async () => {
   for (const maxCalls of [3, 6, 11]) {
     const provider = scriptedProvider();
