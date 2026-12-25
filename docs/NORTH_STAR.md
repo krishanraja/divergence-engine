@@ -3,7 +3,9 @@
 Status: Set (Ruling, Krish, 2026-11-18). Target and deadline confirmed (Ruling, Krish, 2026-11-18).
 Owner: Krish Raja
 
-Serves: the Ikigai's spark: the fleet stops settling for the first answer.
+Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's spark: the fleet stops settling for the first answer.
+
+Job: push every idea, strategy and output past the obvious answer, and check the taste engine too.
 
 The fleet stops settling for the first answer. Every engine that has to find a new route to its number can consult this one, and the ideas it brings back are good enough that Krish says yes to them, week after week, and they move a venture's number.
 
