@@ -20,6 +20,7 @@ Every decision and lesson here comes from this repository's own record: its comm
 | 2026-11-24 | The package is renamed `divergence-engine`; the old `divergent` and `divergent-mcp` commands stay, and the evidence label keeps the `divergent-thinker spark` text Control Center counts. | build, after the fleet rename (Ruling, Krish, 2026-11-24) | docs/history/closeout-notes/2026-11-24-package-name.md; commit a7a7554 |
 | 2026-11-24 | CI runs the repository's own checks on every pull request and on main, and the weekly branch sweep is copied byte for byte from ai-harness. | build | docs/history/closeout-notes/2026-11-24-ci-and-sweep.md; commit 6ecead0 |
 | 2026-11-29 | Every spark carries its label ready made as `evidenceLabel`, so no consumer builds it by hand; `docs/approvals.md` becomes history, with Control Center's reader the source. | build | docs/history/closeout-notes/2026-11-29-docs-truth.md; commits 41e90a8, 32f5679 |
+| 2026-12-25 | The number keeps its size, 5 a week, and its date moves from 28 December 2026 to 29 March 2027, with new weekly steps. A missed date never shrinks a number. | Krish (Ruling, 2026-12-25: "Keep it, new date") | docs/NORTH_STAR.md |
 
 ## Lessons
 
