@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/divergence-engine
 product: divergence-engine (ideas outside the consensus, and a sameness score)
-as_of: 2026-12-24
+as_of: 2026-12-25
 head: cfa945d
 lifecycle: live
 production_url: none
@@ -22,10 +22,11 @@ The fleet's divergent thinking engine. Other engines consult it when the default
 
 It is for the fleet's own engines and Krish's own sessions, not a buyer. It counts only when Krish approves an idea it made. What it shows a Mindmake buyer: a model left alone gives everyone the same answer, and that can be measured and beaten.
 
-## Where it is right now (as of 2026-12-24)
+## Where it is right now (as of 2026-12-25)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center growth_engine_proposals approved by Krish this ISO week whose evidence carries a divergence-engine spark label","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Engine-made ideas Krish approves per week, across the fleet: 0, against 4 this week, on the way to 5 by 28 December 2026. Everything else pauses unless it moves the number.
 
+- The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - `docs/QUALITY_MANUAL.md` says what good means for each part a caller can reach, what checks it and how to raise it, and every pull request checks that the paths and checks it names are real. The novelty gate now runs on every pull request against the local embedder's recorded vectors: 15 of 15 reworded answers rejected and 15 of 15 new ideas passed at the balanced setting, by a thin margin (rewordings reach 0.797 spreads, the factor is 0.8). The benchmark's pass rule is held by a test, no longer starts on the word-matching fallback, and now saves the ideas it scores so that a person can mark them. The guard that drops a rewrite sliding back to the consensus has a test of its own: it could be switched off before with every test passing. 43 tests pass. (2026-12-24) (2026-12-24)
 - The next step no longer says which engine's play is waiting. `docs/approvals.md` says that stays in Control Center, which is private, and this file is public. (2026-12-22)
 - **Sparks reach Krish, and none has been decided since 18 November,** so the week still reads 0. The engine is not what is missing: plays with the spark label wait at the strategy wall, and the next approval needs Krish's yes or no on one. The counts live in Control Center, which is private, so they are not repeated in this public file. (2026-12-22)
@@ -45,8 +46,8 @@ It is for the fleet's own engines and Krish's own sessions, not a buyer. It coun
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-24): Krish approves or declines the newest spark-labelled play on Control Center's list. Proof: that play is no longer waiting, and an approval shows in the state line above.
-- North Star check (2026-12-24): holds.
+- Next (2026-12-25): Krish approves or declines the newest spark-labelled play on Control Center's list. Proof: that play is no longer waiting, and an approval shows in the state line above.
+- North Star check (2026-12-25): holds.
 - Open, any control-center session: move the pin in control-center `package.json` past 29 November (it is still at `8544b8d`), so `evidenceLabel` reaches every caller on its route. Move the dependency key and imports to `divergence-engine` in the same change. Until then callers build the label themselves, and both label names count. Clears when that change merges.
 - Waiting on Krish: revoke the API key used for the 18 November benchmark run. They said they were doing it; whether it is done is unverified as of 21 December. Clears on their word.
 - Waiting on Krish: whether a probe rerun with the real embedder is worth about $3.20. Default without an answer: no rerun, and generation stays on Claude.
