@@ -1,6 +1,6 @@
 # North Star
 
-Status: Set (Ruling, Krish, 2026-11-18). Target and deadline confirmed (Ruling, Krish, 2026-11-18).
+Status: Set (Ruling, Krish, 2026-11-18). Target confirmed (Ruling, Krish, 2026-11-18). Deadline moved 13 weeks on (Ruling, Krish, 2026-12-25).
 Owner: Krish Raja
 
 Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's spark: the fleet stops settling for the first answer.
@@ -18,12 +18,28 @@ metric: "Engine-made ideas Krish approves per week, across the fleet"
 unit: count
 direction: up
 target: 5            # confirmed by Krish, 2026-11-18
-deadline: 2026-12-28 # confirmed, the Monday of the week the growth ladders end
+deadline: 2027-03-29 # moved 13 weeks on from 2026-12-28 by his ruling of 2026-12-25
 ladder_shape: linear
 source: "Krish's approvals of ideas this engine produced (a spark, a mutation or a hybrid), counted in docs/approvals.md until Control Center tags engine-sourced proposals"
 status: active
-ladder: pending-baseline
+ladder:
+  - [2026-12-28, 1]
+  - [2027-01-04, 1]
+  - [2027-01-11, 2]
+  - [2027-01-18, 2]
+  - [2027-01-25, 2]
+  - [2027-02-01, 3]
+  - [2027-02-08, 3]
+  - [2027-02-15, 3]
+  - [2027-02-22, 3]
+  - [2027-03-01, 4]
+  - [2027-03-08, 4]
+  - [2027-03-15, 4]
+  - [2027-03-22, 5]
+  - [2027-03-29, 5]
 ```
+
+Missed date: 28 December 2026. On 25 December the last reading was 0 approved in the week of 21 December 2026, and 2 at best, in the week of 16 November. The number keeps its size and the date moves 13 weeks on, to 29 March 2027 (Ruling, Krish, 2026-12-25: "Keep it, new date"). The weekly steps start again on 28 December 2026.
 
 ## What counts
 

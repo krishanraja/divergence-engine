@@ -51,7 +51,7 @@ Existing specialist calls in the fleet cost $0.0015 to $0.005 each. `diverge` is
 
 ## Where each repo consults it, ranked by likely North Star impact
 
-### 1. growth-heartside ($50,000 by 28 December; U5, stalled)
+### 1. growth-heartside ($50,000 by 29 March 2027)
 
 | Point | Tool | Trigger | Namespace / target |
 |---|---|---|---|
@@ -71,7 +71,7 @@ The score guard catches retreads the 4-gram check misses, such as the 17 Novembe
 
 This is the most urgent deadline. It must go through Control Center (no new model provider), and every drafted word still passes the voice check.
 
-### 3. growth-makeyourmindup (2,500 by 28 December; U5)
+### 3. growth-makeyourmindup (2,500 by 29 March 2027)
 
 | Point | Tool | Trigger | Namespace / target |
 |---|---|---|---|
