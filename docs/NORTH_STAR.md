@@ -3,9 +3,9 @@
 Status: Set (Ruling, Krish, 2026-11-18). Target confirmed (Ruling, Krish, 2026-11-18). Deadline moved 13 weeks on (Ruling, Krish, 2026-12-25).
 Owner: Krish Raja
 
-Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's spark: the fleet stops settling for the first answer.
+Serves: the goal "Leaders name Mindmake first when asked who helps with AI", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). It pushes his other projects past their first, obvious idea, so that what Krish publishes and sells is not what everyone else is saying. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "I see what is coming before it is obvious and make it legible to people while it still counts."
 
-Job: push every idea, strategy and output past the obvious answer, and check the taste engine too.
+Job: find ideas that go past the obvious answer, for any plan or piece of work, and check that the project which remembers Krish's taste does the same.
 
 The fleet stops settling for the first answer. Every engine that has to find a new route to its number can consult this one, and the ideas it brings back are good enough that Krish says yes to them, week after week, and they move a venture's number.
 
